@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muhammad Said — Portfolio
 
-## Getting Started
+Personal portfolio built with Next.js 16.5, React 19, TypeScript, and Motion. The selected editorial design lives at `/`. Previous `/v1`, `/v2`, and `/v3` links permanently redirect to the home page; the alternative designs and version selector have been removed.
 
-First, run the development server:
+## Development
+
+Use Node.js 24 LTS (also set in `.nvmrc` and `package.json`).
 
 ```bash
+nvm use
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production checks and local preview:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run check
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`check` runs ESLint, generates Next.js route types, checks TypeScript, and builds the production app. The default port is 3000; `npm start -- --port 3001` uses a different port. No database, API keys, or backend setup is needed.
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Push this project to a GitHub repository, then import that repository into Vercel.
+2. Select the directory containing this `package.json` as the **Root Directory**. If the repository contains this app directly, leave the root as `.`.
+3. Use **Next.js** as the framework, **Node.js 24.x**, `npm ci` for installation, and `npm run build` for the build command. Leave the output directory at the framework default.
+4. Deploy. Vercel supplies the production hostname through `VERCEL_PROJECT_PRODUCTION_URL`, which the app uses for canonical URLs, sitemap entries, and social metadata.
+5. For a preferred custom domain, add it in Vercel's domain settings. Optionally set `SITE_URL=https://your-domain.com` in the project's environment variables, then redeploy. The value must be an absolute HTTP or HTTPS URL; the app uses its origin.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The optional setting is documented in `.env.example`. Local builds fall back to `http://localhost:3000`. Vercel preview deployments use `noindex` metadata, block crawling in `robots.txt`, and publish an empty sitemap. Production deployments allow indexing. Vercel's **Automatically expose System Environment Variables** setting should remain enabled (the default).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The app includes a generated PNG social preview at `/opengraph-image`, `robots.txt`, a sitemap containing only the home page, branded icons, and a custom 404 page. Image optimization uses Next.js's default loader, supported by Vercel; do not switch to a static export without configuring image handling.
 
-## Deploy on Vercel
+See [Vercel's system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables) and [supported Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Content and behavior
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/components/portfolio.tsx`: page sections, project cards, and contact links.
+- `app/lib/projects.json`: six projects, screenshots, technology stacks, and live/source links imported from the owner's Hyro portfolio.
+- `app/lib/certificates.json`: nine credentials, source documents, and IBM verification links.
+- `app/lib/stack.json`: grouped tools and their roles.
+- `app/lib/content.ts`: content exports and FAQs.
+- `app/lib/site.ts`: title, description, deployment origin, and indexing policy.
+- `app/components/skills-panel.tsx`: compact, keyboard accessible skills tabs.
+- `app/components/certificate-rail.tsx`: finite horizontal certificate rail driven by normal vertical scrolling, with native horizontal scrolling for reduced motion and short viewports.
+- `app/components/interactions.tsx`: mobile navigation, certificate filters and centered previews, and local interactive demos.
+- `app/components/editorial-motion.tsx`: entrance choreography, artwork interaction, and a pause control.
+- `app/components/ui/`: motion components adapted from Motion Primitives through 21st.dev. Attribution is preserved in `THIRD_PARTY_NOTICES.md`.
+- `public/certificates/`, `public/projects/`, and `public/brand/fold.svg`: portfolio assets and the selected identity.
+
+Certificate previews support Escape, focus restoration, and original document links. Motion follows system preferences and can be paused on the page. Contact actions open the visitor's email app or the supplied social profiles. Interactive demos run locally in the browser.
+
+The interface uses the requested nickname, Muhammad Said. Original certificates retain their issued names. Project data and screenshots came from the owner's Hyro project; Sanad and the contact email came from the supplied GitHub profile and repository READMEs.

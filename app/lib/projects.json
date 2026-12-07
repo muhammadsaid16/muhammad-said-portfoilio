@@ -1,0 +1,109 @@
+[
+  {
+    "id": "ruvren",
+    "index": "01",
+    "name": "Ruvren",
+    "tagline": "Knowledge OS — spaced repetition & study hub",
+    "description": "A knowledge OS built around subjects, decks and focus sessions. Runs fully offline on-device with IndexedDB, works as an installable PWA, and syncs nothing to a server.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Dexie",
+      "Zustand",
+      "Tailwind CSS",
+      "PWA"
+    ],
+    "liveUrl": "https://ruvren.vercel.app/",
+    "repoUrl": "https://github.com/muhammadsaid16/Ruvren",
+    "screenshot": "/projects/ruvren-app.webp",
+    "status": "active-development"
+  },
+  {
+    "id": "ledger",
+    "index": "02",
+    "name": "Ledger",
+    "tagline": "Offline-first life console — routines, money & goals",
+    "description": "An offline-first life console: routines, money and goals, with a coach that reads the record. Built as a fast React + Vite app that keeps working without a network.",
+    "stack": [
+      "React",
+      "Vite"
+    ],
+    "liveUrl": "https://ledger-v7.vercel.app/",
+    "screenshot": "/projects/ledger.webp",
+    "status": "active-development"
+  },
+  {
+    "id": "quran-cognitive-os",
+    "index": "03",
+    "name": "Quran Cognitive OS",
+    "tagline": "باب الإتقان — local-first Quran memorization & retention",
+    "description": "A privacy-first, offline-capable platform for Quran memorizers. Recitation is measured by on-device speech recognition (sherpa-onnx), reviews are scheduled with FSRS, and audio never leaves the device.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "sherpa-onnx",
+      "FSRS",
+      "Dexie",
+      "PWA"
+    ],
+    "liveUrl": "https://quran-project.newmosaeed.workers.dev/",
+    "screenshot": "/projects/quran.webp",
+    "status": "active-development",
+    "repoUrl": "https://github.com/muhammadsaid16/Quran-project"
+  },
+  {
+    "id": "atelier-os",
+    "index": "04",
+    "name": "atelier.os",
+    "tagline": "Local-first booking & client management workspace",
+    "description": "A local-first booking and client management workspace with presets for clinics, gyms, freelancers, and salons. Keeps schedules, client details, and daily operations on-device in your browser with no account or cloud sync required.",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Dexie",
+      "Zustand",
+      "Tailwind CSS"
+    ],
+    "liveUrl": "https://my-app-orpin-mu-89.vercel.app/",
+    "repoUrl": "https://github.com/muhammadsaid16/atelier",
+    "screenshot": "/projects/atelier.webp",
+    "status": "active-development"
+  },
+  {
+    "id": "qestak",
+    "index": "05",
+    "name": "Qestak",
+    "tagline": "Installment & payment management",
+    "description": "قسطك — a bilingual (Arabic-first) platform that helps merchants manage installments: tracking, collection priorities, risk analysis, and contracts. Built offline-first.",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Dexie",
+      "Tailwind CSS"
+    ],
+    "liveUrl": "https://qestak.vercel.app/",
+    "repoUrl": "https://github.com/muhammadsaid16/Qestak",
+    "screenshot": "/projects/qestak.webp",
+    "status": "active-development"
+  },
+  {
+    "id": "kinetix-studio",
+    "index": "06",
+    "name": "Kinetix Studio",
+    "tagline": "SVG logo motion studio — 20 templates & browser video export",
+    "description": "A client-side SVG logo motion studio with 20 procedural templates, geometry analysis, and bilingual EN/AR support. Customize colors, timing and framing, then export video or transparent frames locally in your browser.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Zustand",
+      "WebCodecs"
+    ],
+    "liveUrl": "https://animation-amber-ten.vercel.app/",
+    "screenshot": "/projects/kinetix.webp",
+    "status": "active-development"
+  }
+]

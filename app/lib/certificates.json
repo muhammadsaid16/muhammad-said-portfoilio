@@ -1,0 +1,92 @@
+[
+  {
+    "id": "web-fundamentals",
+    "title": "Web Development Fundamentals",
+    "issuer": "IBM SkillsBuild",
+    "date": "2026-10-21",
+    "category": "IBM",
+    "image": "/certificates/web-fundamentals.webp",
+    "original": "/certificates/web-fundamentals.pdf",
+    "verify": "https://www.credly.com/badges/71531788-a32e-4078-94de-d2492ae09c44"
+  },
+  {
+    "id": "frontend",
+    "title": "Front-End Web Development",
+    "issuer": "IBM SkillsBuild",
+    "date": "2026-11-24",
+    "category": "IBM",
+    "image": "/certificates/frontend.webp",
+    "original": "/certificates/frontend.pdf",
+    "verify": "https://www.credly.com/badges/fba6f823-c3a3-416e-8454-61bfb205a701"
+  },
+  {
+    "id": "backend",
+    "title": "Back-End Development",
+    "issuer": "IBM SkillsBuild",
+    "date": "2026-11-25",
+    "category": "IBM",
+    "image": "/certificates/backend.webp",
+    "original": "/certificates/backend.pdf",
+    "verify": "https://www.credly.com/badges/3441132f-bc87-4910-8211-c260d751f75e"
+  },
+  {
+    "id": "responsive",
+    "title": "Responsive Web Page Development",
+    "issuer": "IBM SkillsBuild",
+    "date": "2026-11-27",
+    "category": "IBM",
+    "image": "/certificates/responsive.webp",
+    "original": "/certificates/responsive.pdf",
+    "verify": "https://www.credly.com/badges/3d75edfc-652e-407d-b730-a48982fcb1f7"
+  },
+  {
+    "id": "interactive",
+    "title": "Interactive Front-End Development",
+    "issuer": "IBM SkillsBuild",
+    "date": "2026-11-30",
+    "category": "IBM",
+    "image": "/certificates/interactive.webp",
+    "original": "/certificates/interactive.pdf",
+    "verify": "https://www.credly.com/badges/c7db0bcc-4795-482e-8a26-c8bf1798c10f"
+  },
+  {
+    "id": "testing",
+    "title": "Web Application Testing and Deployment",
+    "issuer": "IBM SkillsBuild",
+    "date": "2026-12-02",
+    "category": "IBM",
+    "image": "/certificates/testing.webp",
+    "original": "/certificates/testing.pdf",
+    "verify": "https://www.credly.com/go/Y9Cavh2Q"
+  },
+  {
+    "id": "nextjs",
+    "title": "Full Stack Open \u00b7 Next.js",
+    "issuer": "University of Helsinki",
+    "date": "2026-10-27",
+    "category": "Other",
+    "image": "/certificates/nextjs.webp",
+    "original": "/certificates/nextjs.png",
+    "verify": null
+  },
+  {
+    "id": "python",
+    "title": "Programming Fundamentals Using Python",
+    "issuer": "Damanhour University",
+    "date": "2026-08-16",
+    "category": "Other",
+    "image": "/certificates/python.webp",
+    "original": "/certificates/python.png",
+    "verify": null
+  },
+  {
+    "id": "nasa",
+    "title": "NASA Space Apps Challenge",
+    "issuer": "NASA Space Apps",
+    "date": "2026-11-15",
+    "category": "Other",
+    "image": "/certificates/nasa.webp",
+    "original": "/certificates/nasa.pdf",
+    "verify": null
+  }
+]
