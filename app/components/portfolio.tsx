@@ -7,7 +7,7 @@ import {
   MobileMenu,
   Tagline,
 } from "./interactions";
-import { faqs, projects } from "../lib/content";
+import { certificates, faqs, projects } from "../lib/content";
 import { SkillsPanel } from "./skills-panel";
 import { EditorialMotion } from "./editorial-motion";
 import { Magnetic, TextEffect } from "./ui/motion-primitives";
@@ -282,9 +282,9 @@ function About() {
           local data and the services behind them.
         </p>
         <p className="body-3">
-          Learning is part of my process. From IBM SkillsBuild to Full Stack
-          Open and NASA Space Apps, I keep finding new ways to turn what I know
-          into something useful.
+          Learning is part of my process. From IBM SkillsBuild and Claude Academy
+          to Full Stack Open and NASA Space Apps, I keep finding new ways to turn
+          what I know into something useful.
         </p>
         <SkillsPanel />
         <SocialLinks />
@@ -301,7 +301,7 @@ function Credentials() {
         <h2 className="heading-2">Curiosity, with credentials.</h2>
       </div>
       <p className="body-3">
-        Nine milestones. One ongoing journey.
+        {certificates.length} milestones. One ongoing journey.
         <br />
         Explore the learning behind the work.
       </p>
@@ -311,8 +311,8 @@ function Credentials() {
     <div className="credentials-note caption-2">
       <Icon name="check" />
       <span>
-        Original certificates included. IBM credentials link directly to
-        verification.
+        Original certificates and badges included. IBM and Claude Academy
+        credentials link directly to verification.
       </span>
     </div>
   );

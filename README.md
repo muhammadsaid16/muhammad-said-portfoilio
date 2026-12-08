@@ -39,7 +39,7 @@ See [Vercel's system environment variables](https://vercel.com/docs/environment-
 
 - `app/components/portfolio.tsx`: page sections, project cards, and contact links.
 - `app/lib/projects.json`: six projects, screenshots, technology stacks, and live/source links imported from the owner's Hyro portfolio.
-- `app/lib/certificates.json`: nine credentials, source documents, and IBM verification links.
+- `app/lib/certificates.json`: twelve credentials, source documents, and IBM and Claude Academy verification links.
 - `app/lib/stack.json`: grouped tools and their roles.
 - `app/lib/content.ts`: content exports and FAQs.
 - `app/lib/site.ts`: title, description, deployment origin, and indexing policy.

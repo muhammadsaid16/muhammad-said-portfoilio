@@ -1,5 +1,35 @@
 [
   {
+    "id": "ai-fluency-for-builders",
+    "title": "AI Fluency for Builders",
+    "issuer": "Claude Academy",
+    "date": "2026-12-08",
+    "category": "Other",
+    "image": "/certificates/ai-fluency-for-builders.webp",
+    "original": "/certificates/ai-fluency-for-builders.pdf",
+    "verify": "https://academy.claude.com/verify/ac346ede69447cd57df9e070d0a85954"
+  },
+  {
+    "id": "claude-code-101",
+    "title": "Claude Code 101",
+    "issuer": "Claude Academy",
+    "date": "2026-12-08",
+    "category": "Other",
+    "image": "/certificates/claude-code-101.webp",
+    "original": "/certificates/claude-code-101.pdf",
+    "verify": "https://academy.claude.com/verify/36f489bc85b8edbada39eb5bedd155de"
+  },
+  {
+    "id": "claude-code-in-action",
+    "title": "Claude Code in Action",
+    "issuer": "Claude Academy",
+    "date": "2026-12-08",
+    "category": "Other",
+    "image": "/certificates/claude-code-in-action.webp",
+    "original": "/certificates/claude-code-in-action.pdf",
+    "verify": "https://academy.claude.com/verify/507150a3dcff2a58cac301a7ad927db1"
+  },
+  {
     "id": "web-fundamentals",
     "title": "Web Development Fundamentals",
     "issuer": "IBM SkillsBuild",
@@ -61,7 +91,7 @@
   },
   {
     "id": "nextjs",
-    "title": "Full Stack Open \u00b7 Next.js",
+    "title": "Full Stack Open · Next.js",
     "issuer": "University of Helsinki",
     "date": "2026-10-27",
     "category": "Other",

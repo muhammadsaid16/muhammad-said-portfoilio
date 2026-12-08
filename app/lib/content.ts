@@ -10,11 +10,11 @@ export const faqs = [
   ],
   [
     "What is your learning background?",
-    "My certificates include six IBM SkillsBuild credentials, the University of Helsinki’s Full Stack Open Next.js course, and Python fundamentals at Damanhour University.",
+    "My credentials include six IBM SkillsBuild certificates, three Claude Academy badges, the University of Helsinki’s Full Stack Open Next.js course, and Python fundamentals at Damanhour University.",
   ],
   [
     "Are these credentials verifiable?",
-    "Yes. Each IBM credential links to its verification page. You can also preview and open the original certificate files in the credentials section.",
+    "Yes. Each IBM credential and Claude Academy badge links to its verification page. You can also preview and open the original certificate and badge files in the credentials section.",
   ],
   [
     "Are the projects still being developed?",
