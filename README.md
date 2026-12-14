@@ -38,7 +38,7 @@ See [Vercel's system environment variables](https://vercel.com/docs/environment-
 ## Content and behavior
 
 - `app/components/portfolio.tsx`: page sections, project cards, and contact links.
-- `app/lib/projects.json`: six projects, screenshots, technology stacks, and live/source links imported from the owner's Hyro portfolio.
+- `app/lib/projects.json`: seven projects, images, technology stacks, and live/source links. The original six came from the owner's Hyro portfolio; ClinicBook was added from its GitHub repository.
 - `app/lib/certificates.json`: twelve credentials, source documents, and IBM and Claude Academy verification links.
 - `app/lib/stack.json`: grouped tools and their roles.
 - `app/lib/content.ts`: content exports and FAQs.
@@ -53,3 +53,5 @@ See [Vercel's system environment variables](https://vercel.com/docs/environment-
 Certificate previews support Escape, focus restoration, and original document links. Motion follows system preferences and can be paused on the page. Contact actions open the visitor's email app or the supplied social profiles. Interactive demos run locally in the browser.
 
 The interface uses the requested nickname, Muhammad Said. Original certificates retain their issued names. Project data and screenshots came from the owner's Hyro project; Sanad and the contact email came from the supplied GitHub profile and repository READMEs.
+
+ClinicBook is marked **Not deployed** and links directly to its [source code](https://github.com/muhammadsaid16/ClinicBook). Its SVG artwork is a project overview, not an application screenshot. Projects without a live URL use a **View source** action; published projects retain their live links. To add a deployment later, set ClinicBook's `liveUrl` and change its `status` to `active-development` in `app/lib/projects.json`.

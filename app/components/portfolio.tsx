@@ -160,17 +160,23 @@ function Work() {
         {projects.map((project) => (
           <article className="project-card" key={project.id}>
             <a
-              href={project.liveUrl}
+              href={project.liveUrl ?? project.repoUrl}
               target="_blank"
               rel="noreferrer"
               className={`project-art project-${project.id}`}
-              aria-label={`Visit ${project.name} live website`}
+              aria-label={
+                project.liveUrl
+                  ? `Visit ${project.name} live website`
+                  : `Explore ${project.name} source code on GitHub`
+              }
             >
               <Image
                 src={project.screenshot}
                 width={1280}
                 height={633}
-                alt={`${project.name} — application screenshot`}
+                alt={
+                  project.imageAlt ?? `${project.name} — application screenshot`
+                }
                 sizes="(max-width: 760px) 90vw, (max-width: 1440px) 46vw, 624px"
               />
               <span className="project-open">
@@ -178,20 +184,27 @@ function Work() {
               </span>
             </a>
             <div className="project-meta">
-              <span className="caption-2">IN ACTIVE DEVELOPMENT</span>
+              <span className="caption-2">
+                {project.liveUrl ? "IN ACTIVE DEVELOPMENT" : "NOT DEPLOYED"}
+              </span>
               <a
-                href={project.liveUrl}
+                href={project.liveUrl ?? project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="project-live caption-1"
-                aria-label={`Open ${project.name} live site`}
+                aria-label={
+                  project.liveUrl
+                    ? `Open ${project.name} live site`
+                    : `View ${project.name} source code`
+                }
               >
-                View live site <Icon name="globe" />
+                {project.liveUrl ? "View live site" : "View source"}{" "}
+                <Icon name={project.liveUrl ? "globe" : "code"} />
               </a>
             </div>
             <div className="project-title">
               <h3 className="heading-4">{project.name}</h3>
-              {project.repoUrl && (
+              {project.repoUrl && project.liveUrl && (
                 <a
                   href={project.repoUrl}
                   target="_blank"

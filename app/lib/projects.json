@@ -105,5 +105,26 @@
     "liveUrl": "https://animation-amber-ten.vercel.app/",
     "screenshot": "/projects/kinetix.webp",
     "status": "active-development"
+  },
+  {
+    "id": "clinicbook",
+    "index": "07",
+    "name": "ClinicBook",
+    "tagline": "Clinic appointments, from booking to follow-up",
+    "description": "A full stack clinic booking platform with patient, doctor, and admin dashboards. Combines schedule-based availability, booking conflict protection, real-time notifications, and a demo payment flow with signed webhooks.",
+    "stack": [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Socket.IO",
+      "BullMQ"
+    ],
+    "liveUrl": null,
+    "repoUrl": "https://github.com/muhammadsaid16/ClinicBook",
+    "screenshot": "/projects/clinicbook.svg",
+    "imageAlt": "ClinicBook project overview: clinic appointment booking with patient, doctor, and admin workflows.",
+    "status": "not-deployed"
   }
 ]

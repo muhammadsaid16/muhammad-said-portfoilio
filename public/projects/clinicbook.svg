@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="633" viewBox="0 0 1280 633" fill="none">
+  <title>ClinicBook project overview</title>
+  <desc>A clinic appointment platform connecting patient, doctor, and admin workflows through a booking API.</desc>
+  <rect width="1280" height="633" fill="#111318"/>
+  <g font-family="system-ui, sans-serif">
+    <g transform="translate(64 56)">
+      <rect width="48" height="48" rx="12" fill="#fff"/>
+      <g transform="scale(1.2)">
+        <path d="M7 20h8l3.2-7.5 5 15L26.4 20H33" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="26.4" cy="20" r="2.4" fill="#22d3ee"/>
+      </g>
+    </g>
+    <text x="132" y="90" fill="#fff" font-size="28" font-weight="600">ClinicBook</text>
+    <text x="1216" y="84" text-anchor="end" fill="#a2a7b1" font-size="16" letter-spacing="3">PROJECT OVERVIEW</text>
+    <text x="64" y="226" fill="#fff" font-size="72" font-weight="600" letter-spacing="-3">Care, connected.</text>
+    <text x="68" y="280" fill="#a2a7b1" font-size="24">From the first open slot to the next follow-up.</text>
+
+    <path d="M420 399H492M788 399H860" stroke="#4a535e" stroke-width="2"/>
+    <path d="m482 393 10 6-10 6m368-12 10 6-10 6" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="64" y="344" width="356" height="112" rx="12" fill="#1a1e26" stroke="#343c48"/>
+    <g stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="92" y="379" width="36" height="34" rx="5"/>
+      <path d="M101 373v12m18-12v12m-27 6h36m-25 12 5 5 10-11"/>
+    </g>
+    <text x="152" y="390" fill="#fff" font-size="22" font-weight="600">Patient booking</text>
+    <text x="152" y="423" fill="#a2a7b1" font-size="18">Available slots &amp; visits</text>
+
+    <rect x="492" y="344" width="296" height="112" rx="12" fill="#18272c" stroke="#3d8995"/>
+    <text x="640" y="391" text-anchor="middle" fill="#a1eff8" font-size="24" font-weight="600">Booking API</text>
+    <text x="640" y="423" text-anchor="middle" fill="#b4c7cd" font-size="18">NestJS + Prisma</text>
+
+    <rect x="860" y="344" width="356" height="112" rx="12" fill="#1a1e26" stroke="#343c48"/>
+    <g stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="888" y="376" width="32" height="40" rx="5"/>
+      <path d="M897 385h14m-7-7v14m-8 12h16"/>
+    </g>
+    <text x="940" y="390" fill="#fff" font-size="22" font-weight="600">Clinic operations</text>
+    <text x="940" y="423" fill="#a2a7b1" font-size="18">Doctor &amp; admin tools</text>
+
+    <path d="M64 520H1216" stroke="#343c48"/>
+    <text x="64" y="569" fill="#a2a7b1" font-size="18">Role-based access</text>
+    <circle cx="270" cy="563" r="3" fill="#22d3ee"/>
+    <text x="292" y="569" fill="#a2a7b1" font-size="18">Real-time notifications</text>
+  </g>
+</svg>

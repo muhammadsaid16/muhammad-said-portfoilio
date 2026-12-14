@@ -18,7 +18,7 @@ export const faqs = [
   ],
   [
     "Are the projects still being developed?",
-    "Yes. Ruvren, Ledger, Quran Cognitive OS, atelier.os, Qestak, and Kinetix Studio are in active development. Each project card links to its live site, with source code where a public repository is provided.",
+    "Yes. My projects continue to evolve. Published projects link to their live sites, with source code where a public repository is available. ClinicBook is not deployed yet; its card links to the code on GitHub.",
   ],
   [
     "What was the NASA Space Apps experience?",
@@ -26,7 +26,7 @@ export const faqs = [
   ],
   [
     "What kind of projects do you build?",
-    "My projects include Ruvren for studying, Ledger for routines and finances, Quran Cognitive OS for memorization, atelier.os for bookings, Qestak for installments, and Kinetix Studio for SVG animation. I also build practical tools like Sanad.",
+    "My projects include Ruvren for studying, Ledger for routines and finances, Quran Cognitive OS for memorization, atelier.os for bookings, Qestak for installments, Kinetix Studio for SVG animation, and ClinicBook for clinic appointments. I also build practical tools like Sanad.",
   ],
   [
     "How can we start a conversation?",
