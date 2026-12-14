@@ -38,7 +38,7 @@ See [Vercel's system environment variables](https://vercel.com/docs/environment-
 ## Content and behavior
 
 - `app/components/portfolio.tsx`: page sections, project cards, and contact links.
-- `app/lib/projects.json`: eight projects, images, technology stacks, and live/source links. The original six came from the owner's Hyro portfolio; ClinicBook and Sanad use their GitHub repository details.
+- `app/lib/projects.json`: nine projects, images, technology stacks, and live/source links. The original six came from the owner's Hyro portfolio; Imessage, ClinicBook, and Sanad use their GitHub repository details.
 - `app/lib/certificates.json`: twelve credentials, source documents, and IBM and Claude Academy verification links.
 - `app/lib/stack.json`: grouped tools and their roles.
 - `app/lib/content.ts`: content exports and FAQs.
@@ -55,3 +55,7 @@ Certificate previews support Escape, focus restoration, and original document li
 The interface uses the requested nickname, Muhammad Said. Original certificates retain their issued names. Project data and screenshots came from the owner's Hyro project; Sanad and the contact email came from the supplied GitHub profile and repository READMEs.
 
 ClinicBook is marked **Not deployed** and links directly to its [source code](https://github.com/muhammadsaid16/ClinicBook). Its SVG artwork is a project overview, not an application screenshot. Projects without a live URL use a **View source** action; published projects retain their live links. To add a deployment later, set ClinicBook's `liveUrl` and change its `status` to `active-development` in `app/lib/projects.json`.
+
+Imessage is marked **Source available** and links to its [repository](https://github.com/muhammadsaid16/Imessage). Its screenshot captures the actual, explicitly labeled local demo with sample conversations; it does not imply a public deployment or a live backend connection.
+
+The project array controls display order. The current editorial order is Imessage, Quran Cognitive OS, ClinicBook, Ruvren, Kinetix Studio, Qestak, Sanad, atelier.os, and Ledger. It prioritizes documented technical depth, feature breadth, and demonstrated product completeness rather than assigning objective quality scores. The `index` values follow that order.

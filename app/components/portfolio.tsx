@@ -185,7 +185,11 @@ function Work() {
             </a>
             <div className="project-meta">
               <span className="caption-2">
-                {project.liveUrl ? "IN ACTIVE DEVELOPMENT" : "NOT DEPLOYED"}
+                {project.liveUrl
+                  ? "IN ACTIVE DEVELOPMENT"
+                  : project.status === "not-deployed"
+                    ? "NOT DEPLOYED"
+                    : "SOURCE AVAILABLE"}
               </span>
               <a
                 href={project.liveUrl ?? project.repoUrl}

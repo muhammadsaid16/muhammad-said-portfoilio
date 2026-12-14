@@ -18,7 +18,7 @@ export const faqs = [
   ],
   [
     "Are the projects still being developed?",
-    "Yes. My projects continue to evolve. Published projects link to their live sites, with source code where a public repository is available. ClinicBook is not deployed yet; its card links to the code on GitHub.",
+    "Yes. My projects continue to evolve. Published projects link to their live sites, with source code where a public repository is available. Imessage and ClinicBook link to GitHub; ClinicBook is not deployed yet.",
   ],
   [
     "What was the NASA Space Apps experience?",
@@ -26,7 +26,7 @@ export const faqs = [
   ],
   [
     "What kind of projects do you build?",
-    "My projects include Ruvren for studying, Ledger for routines and finances, Quran Cognitive OS for memorization, atelier.os for bookings, Qestak for installments, Kinetix Studio for SVG animation, and ClinicBook for clinic appointments. I also build practical tools like Sanad.",
+    "My projects include Imessage for team messaging, Quran Cognitive OS for memorization, ClinicBook for clinic appointments, Ruvren for studying, Kinetix Studio for SVG animation, Qestak for installments, Sanad for internet issue evidence, atelier.os for bookings, and Ledger for routines and finances.",
   ],
   [
     "How can we start a conversation?",
