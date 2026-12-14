@@ -231,36 +231,6 @@ function Work() {
           </article>
         ))}
       </div>
-      <div className="more-project">
-        <div>
-          <span className="eyebrow">ALSO BUILT</span>
-          <h3 className="heading-5">Sanad</h3>
-          <p className="body-3">
-            A local tool for documenting internet issues and following up on
-            provider complaints.
-          </p>
-        </div>
-        <div className="additional-project-links">
-          <a
-            href="https://sanad-eight-dun.vercel.app"
-            target="_blank"
-            rel="noreferrer"
-            className="text-link"
-            aria-label="Visit Sanad live website"
-          >
-            View live site <Icon name="globe" />
-          </a>
-          <a
-            href="https://github.com/muhammadsaid16/Sanad"
-            target="_blank"
-            rel="noreferrer"
-            className="icon-button"
-            aria-label="View Sanad source code"
-          >
-            <Icon name="code" />
-          </a>
-        </div>
-      </div>
     </section>
   );
 }

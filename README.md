@@ -38,7 +38,7 @@ See [Vercel's system environment variables](https://vercel.com/docs/environment-
 ## Content and behavior
 
 - `app/components/portfolio.tsx`: page sections, project cards, and contact links.
-- `app/lib/projects.json`: seven projects, images, technology stacks, and live/source links. The original six came from the owner's Hyro portfolio; ClinicBook was added from its GitHub repository.
+- `app/lib/projects.json`: eight projects, images, technology stacks, and live/source links. The original six came from the owner's Hyro portfolio; ClinicBook and Sanad use their GitHub repository details.
 - `app/lib/certificates.json`: twelve credentials, source documents, and IBM and Claude Academy verification links.
 - `app/lib/stack.json`: grouped tools and their roles.
 - `app/lib/content.ts`: content exports and FAQs.

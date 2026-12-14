@@ -126,5 +126,25 @@
     "screenshot": "/projects/clinicbook.svg",
     "imageAlt": "ClinicBook project overview: clinic appointment booking with patient, doctor, and admin workflows.",
     "status": "not-deployed"
+  },
+  {
+    "id": "sanad",
+    "index": "08",
+    "name": "Sanad",
+    "tagline": "سند — internet issue evidence & complaint tracking",
+    "description": "A local-first tool for documenting internet issues in Egypt. Records connection measurements, saves dated photo evidence, tracks provider complaint numbers, and prepares printable reports, with records stored on the device.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Dexie",
+      "Tailwind CSS",
+      "PWA"
+    ],
+    "liveUrl": "https://sanad-eight-dun.vercel.app",
+    "repoUrl": "https://github.com/muhammadsaid16/Sanad",
+    "screenshot": "/projects/sanad.webp",
+    "imageAlt": "Sanad project overview: documenting internet issues, collecting evidence, and tracking provider complaints.",
+    "status": "active-development"
   }
 ]
