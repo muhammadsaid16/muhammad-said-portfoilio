@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "./locale-provider";
+
 import { usePrefersReducedMotion as useReducedMotion } from "./ui/use-motion-preference";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
@@ -8,6 +10,7 @@ import groups from "../lib/stack.json";
 import { Icon } from "./brand";
 
 export function SkillsPanel() {
+  const { locale, t } = useLocale();
   const id = useId();
   const [active, setActive] = useState(0);
   const [tool, setTool] = useState(0);
@@ -21,9 +24,12 @@ export function SkillsPanel() {
   }
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next = index;
-    if (event.key === "ArrowRight") next = (index + 1) % groups.length;
+    if (event.key === "ArrowRight")
+      next =
+        (index + (locale === "ar" ? -1 : 1) + groups.length) % groups.length;
     else if (event.key === "ArrowLeft")
-      next = (index - 1 + groups.length) % groups.length;
+      next =
+        (index + (locale === "ar" ? 1 : -1) + groups.length) % groups.length;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = groups.length - 1;
     else return;
@@ -34,10 +40,14 @@ export function SkillsPanel() {
   return (
     <div className="compact-skills">
       <div className="skills-panel-heading">
-        <span className="eyebrow">MY TOOLKIT</span>
-        <span className="caption-2">The right tool for the idea.</span>
+        <span className="eyebrow">{t("MY TOOLKIT")}</span>
+        <span className="caption-2">{t("The right tool for the idea.")}</span>
       </div>
-      <div className="skills-tabs" role="tablist" aria-label="Skill categories">
+      <div
+        className="skills-tabs"
+        role="tablist"
+        aria-label={t("Skill categories")}
+      >
         {groups.map((item, index) => (
           <button
             key={item.id}
@@ -63,7 +73,7 @@ export function SkillsPanel() {
                 }
               />
             )}
-            <span>{item.id === "tools" ? "Tools" : item.label}</span>
+            <span>{t(item.id === "tools" ? "Tools" : item.label)}</span>
             <span className="skills-tab-count">{item.tools.length}</span>
           </button>
         ))}
@@ -89,7 +99,7 @@ export function SkillsPanel() {
             <div
               className="compact-skill-chips"
               role="group"
-              aria-label={`${group.label} technologies`}
+              aria-label={t("{name} technologies", { name: t(group.label) })}
             >
               {group.tools.map((item, index) => (
                 <button
@@ -112,7 +122,7 @@ export function SkillsPanel() {
         </AnimatePresence>
         <p className="skills-tool-detail caption-2" aria-live="polite">
           <strong>{selected.name}</strong>
-          <span>{selected.role}</span>
+          <span>{t(selected.role)}</span>
         </p>
       </div>
     </div>

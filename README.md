@@ -31,7 +31,7 @@ npm start
 
 The optional setting is documented in `.env.example`. Local builds fall back to `http://localhost:3000`. Vercel preview deployments use `noindex` metadata, block crawling in `robots.txt`, and publish an empty sitemap. Production deployments allow indexing. Vercel's **Automatically expose System Environment Variables** setting should remain enabled (the default).
 
-The app includes a generated PNG social preview at `/opengraph-image`, `robots.txt`, a sitemap containing only the home page, branded icons, and a custom 404 page. Image optimization uses Next.js's default loader, supported by Vercel; do not switch to a static export without configuring image handling.
+The app includes a generated PNG social preview at `/opengraph-image`, `robots.txt`, a bilingual sitemap containing the home and project story pages, branded icons, and a custom 404 page. Image optimization uses Next.js's default loader, supported by Vercel; do not switch to a static export without configuring image handling.
 
 See [Vercel's system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables) and [supported Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
 
@@ -61,3 +61,13 @@ Imessage is marked **Source available** and links to its [repository](https://gi
 Naqla links to its [live beta](https://naqla-beta.vercel.app/) and [repository](https://github.com/muhammadsaid16/naqla). Its WebP artwork comes from the deployed app’s official social image, rather than an application screenshot. It is placed third for its browser engine integration, move analysis, and adaptive training in a working deployed product.
 
 The project array controls display order. The current editorial order is Imessage, Quran Cognitive OS, Naqla, ClinicBook, Ruvren, Kinetix Studio, Qestak, Sanad, atelier.os, and Ledger. It prioritizes documented technical depth, feature breadth, and demonstrated product completeness rather than assigning objective quality scores. The `index` values follow that order.
+
+## Project stories and languages
+
+English remains at `/`; Arabic is at `/ar`, with server rendered `lang` and `dir` attributes, translated UI, and locale specific metadata. The language switch keeps the project slug when reading a story. Original certificate titles and technology names retain their official spelling. The certificate rail keeps its horizontal geometry in LTR in both languages while localizing its controls and card text.
+
+The top three projects link to `/projects/imessage`, `/projects/quran-cognitive-os`, and `/projects/naqla`, with Arabic counterparts under `/ar/projects/`. Edit `app/lib/case-studies.ts` to update their evidence based narratives and source links. Their six static pages and the two home pages are included in the sitemap with language alternates. The two document layouts share `app/components/document-layout.tsx`; `global-not-found.tsx` handles unmatched routes across both root layouts.
+
+The work enquiry section provides a direct email action for frontend and full stack opportunities.
+
+`public/demos/` contains H.264 MP4 walkthroughs and English/Arabic WebVTT captions. Imessage uses the application's explicitly labeled local demo with sample data; it demonstrates the interface, not server delivery. ClinicBook was run locally with its real SQLite API, seeded accounts, and mock payment provider; the video shows directory/profile, slot selection, booking, simulated checkout, and the patient dashboard. No real payments or public deployment are implied. Videos use native controls and `preload="none"`, with posters and text transcripts. ClinicBook's walkthrough expands from its project card; Imessage's lives on its story page.

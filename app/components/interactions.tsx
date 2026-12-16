@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "./locale-provider";
+
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CertificateRail } from "./certificate-rail";
@@ -7,6 +9,7 @@ import { certificates, type Certificate } from "../lib/content";
 import { Icon } from "./brand";
 
 export function MobileMenu() {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   return (
     <div className="mobile-menu">
@@ -16,19 +19,19 @@ export function MobileMenu() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls="mobile-navigation"
-        aria-label={open ? "Close navigation" : "Open navigation"}
+        aria-label={t(open ? "Close navigation" : "Open navigation")}
       >
         <Icon name={open ? "close" : "menu"} />
       </button>
       {open && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation">
+        <nav id="mobile-navigation" aria-label={t("Mobile navigation")}>
           {["Work", "About", "Credentials", "Contact"].map((item) => (
             <a
-              key={item}
+              key={t(item)}
               href={`#${item.toLowerCase()}`}
               onClick={() => setOpen(false)}
             >
-              {item}
+              {t(item)}
             </a>
           ))}
         </nav>
@@ -76,6 +79,7 @@ export function CertificateGallery({
   heading: ReactNode;
   footer: ReactNode;
 }) {
+  const { locale, t } = useLocale();
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState<Certificate | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -94,7 +98,7 @@ export function CertificateGallery({
       <div
         className="filter-group"
         role="group"
-        aria-label="Filter credentials"
+        aria-label={t("Filter credentials")}
       >
         {["All", "IBM", "Other"].map((label) => (
           <button
@@ -103,17 +107,19 @@ export function CertificateGallery({
             aria-pressed={filter === label}
             onClick={() => setFilter(label)}
           >
-            {label === "All"
-              ? "All credentials"
-              : label === "IBM"
-                ? "IBM SkillsBuild"
-                : "Beyond IBM"}
+            {t(
+              label === "All"
+                ? "All credentials"
+                : label === "IBM"
+                  ? "IBM SkillsBuild"
+                  : "Beyond IBM",
+            )}
             {label === "All" && <span>{certificates.length}</span>}
           </button>
         ))}
       </div>
       <span className="caption-2 gallery-count" aria-live="polite">
-        {shown.length} credentials
+        {t("{count} credentials", { count: shown.length })}
       </span>
     </div>
   );
@@ -127,7 +133,7 @@ export function CertificateGallery({
             lastTrigger.current = event.currentTarget;
             setSelected(c);
           }}
-          aria-label={`Preview ${c.title} certificate`}
+          aria-label={t("Preview {title} certificate", { title: c.title })}
         >
           <div className={`certificate-image certificate-${c.id}`}>
             <Image
@@ -138,14 +144,18 @@ export function CertificateGallery({
               sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 28vw"
             />
             <span className="preview-label button-sm">
-              <Icon name="plus" /> View certificate
+              <Icon name="plus" />
+              {t("View certificate")}
             </span>
           </div>
-          <div className="certificate-info">
+          <div
+            className="certificate-info"
+            dir={locale === "ar" ? "rtl" : "ltr"}
+          >
             <span className="caption-2">{c.issuer}</span>
             <h3 className="title-2">{c.title}</h3>
             <span className="caption-2 certificate-date">
-              {new Date(c.date + "T12:00:00Z").toLocaleDateString("en", {
+              {new Date(c.date + "T12:00:00Z").toLocaleDateString(locale, {
                 month: "short",
                 year: "numeric",
                 timeZone: "UTC",
@@ -197,7 +207,7 @@ export function CertificateGallery({
               <button
                 className="icon-button"
                 onClick={close}
-                aria-label="Close certificate preview"
+                aria-label={t("Close certificate preview")}
               >
                 <Icon name="close" />
               </button>
@@ -218,7 +228,8 @@ export function CertificateGallery({
                 rel="noreferrer"
                 className="button button-secondary"
               >
-                Open original <Icon name="download" />
+                {t("Open original")}
+                <Icon name="download" />
               </a>
               {selected.verify && (
                 <a
@@ -227,7 +238,8 @@ export function CertificateGallery({
                   rel="noreferrer"
                   className="button"
                 >
-                  Verify credential <Icon name="check" />
+                  {t("Verify credential")}
+                  <Icon name="check" />
                 </a>
               )}
             </div>
@@ -239,6 +251,7 @@ export function CertificateGallery({
 }
 
 export function Experiments() {
+  const { t } = useLocale();
   const [demo, setDemo] = useState<"responsive" | "api">("responsive");
   const [size, setSize] = useState("Desktop");
   const [theme, setTheme] = useState(false);
@@ -249,38 +262,44 @@ export function Experiments() {
         <div
           className="experiment-tabs"
           role="group"
-          aria-label="Choose interactive demo"
+          aria-label={t("Choose interactive demo")}
         >
           <button
             className={demo === "responsive" ? "active" : ""}
             aria-pressed={demo === "responsive"}
             onClick={() => setDemo("responsive")}
           >
-            <Icon name="layers" /> Interface lab
+            <Icon name="layers" />
+            {t("Interface lab")}
           </button>
           <button
             className={demo === "api" ? "active" : ""}
             aria-pressed={demo === "api"}
             onClick={() => setDemo("api")}
           >
-            <Icon name="code" /> Response explorer
+            <Icon name="code" />
+            {t("Response explorer")}
           </button>
         </div>
-        <span className="eyebrow">INTERACTIVE PORTFOLIO DEMO</span>
+        <span className="eyebrow">{t("INTERACTIVE PORTFOLIO DEMO")}</span>
         <h3 className="heading-4">
-          {demo === "responsive"
-            ? "Good design fits. Everywhere."
-            : "A little logic behind the interface."}
+          {t(
+            demo === "responsive"
+              ? "Good design fits. Everywhere."
+              : "A little logic behind the interface.",
+          )}
         </h3>
         <p className="body-3">
-          {demo === "responsive"
-            ? "A small experiment in responsive layouts. Change the viewport and theme to see an interface adapt in real time."
-            : "Explore the shape of a JSON response. This local demo shows how structured data can become a clear, readable interface."}
+          {t(
+            demo === "responsive"
+              ? "A small experiment in responsive layouts. Change the viewport and theme to see an interface adapt in real time."
+              : "Explore the shape of a JSON response. This local demo shows how structured data can become a clear, readable interface.",
+          )}
         </p>
         <div className="skill-tags">
-          <span>JavaScript</span>
+          <span>{t("JavaScript")}</span>
           <span>{demo === "responsive" ? "Responsive CSS" : "JSON"}</span>
-          <span>React</span>
+          <span>{t("React")}</span>
         </div>
       </div>
       <div className={`demo-panel ${theme ? "demo-dark" : ""}`}>
@@ -294,10 +313,10 @@ export function Experiments() {
               onClick={() => setTheme(!theme)}
               aria-pressed={theme}
             >
-              Use {theme ? "light" : "dark"} theme
+              {t(theme ? "Use light theme" : "Use dark theme")}
             </button>
           ) : (
-            <span className="caption-3">LOCAL DEMO</span>
+            <span className="caption-3">{t("LOCAL DEMO")}</span>
           )}
         </div>
         {demo === "responsive" ? (
@@ -305,7 +324,7 @@ export function Experiments() {
             <div
               className="viewport-controls"
               role="group"
-              aria-label="Demo viewport size"
+              aria-label={t("Demo viewport size")}
             >
               {["Mobile", "Tablet", "Desktop"].map((s) => (
                 <button
@@ -314,27 +333,28 @@ export function Experiments() {
                   key={s}
                   aria-pressed={s === size}
                 >
-                  {s}
+                  {t(s)}
                 </button>
               ))}
             </div>
             <div className={`mini-site mini-${size.toLowerCase()}`}>
               <div className="mini-nav">
-                <span className="mini-logo">m.</span>
-                <span>Made to adapt.</span>
+                <span className="mini-logo">{t("m.")}</span>
+                <span>{t("Made to adapt.")}</span>
                 <Icon name="menu" />
               </div>
               <div className="mini-hero">
                 <span className="caption-3">
-                  SMALL DETAILS. BIG DIFFERENCE.
+                  {t("SMALL DETAILS. BIG DIFFERENCE.")}
                 </span>
                 <strong>
-                  A space for
+                  {t("A space for")}
                   <br />
-                  good ideas.
+                  {t("good ideas.")}
                 </strong>
                 <div className="mini-pill">
-                  Thoughtfully built <Icon name="spark" />
+                  {t("Thoughtfully built")}
+                  <Icon name="spark" />
                 </div>
               </div>
               <div className="mini-cards">
@@ -344,26 +364,36 @@ export function Experiments() {
               </div>
             </div>
             <p className="demo-caption caption-2" aria-live="polite">
-              {size} layout · {theme ? "Dark" : "Light"} theme
+              {t(size)} {t("layout")} · {t(theme ? "Dark" : "Light")}{" "}
+              {t("theme")}
             </p>
           </>
         ) : (
           <div className="api-demo">
             <div className="api-endpoint">
-              <span>GET</span>
-              <code>/demo/developer</code>
+              <span>{t("GET")}</span>
+              <code>{t("/demo/developer")}</code>
             </div>
             <button className="button" onClick={() => setResponse(!response)}>
-              {response ? "Clear response" : "Send demo request"}
+              {t(response ? "Clear response" : "Send demo request")}
               <Icon name="code" />
             </button>
             <pre aria-live="polite">
               {response
-                ? '{\n  "status": 200,\n  "name": "Muhammad Said",\n  "credentials": 9,\n  "curiosity": true\n}'
-                : "// Send a request to explore the response."}
+                ? JSON.stringify(
+                    {
+                      status: 200,
+                      name: "Muhammad Said",
+                      credentials: certificates.length,
+                      curiosity: true,
+                    },
+                    null,
+                    2,
+                  )
+                : t("Send a request to explore the response.")}
             </pre>
             <span className="caption-2">
-              Sample data · Runs locally in your browser
+              {t("Sample data · Runs locally in your browser")}
             </span>
           </div>
         )}

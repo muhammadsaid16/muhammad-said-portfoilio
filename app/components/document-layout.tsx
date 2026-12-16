@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { site } from "./lib/site";
-import "./globals.css";
+import { Geist, Geist_Mono, Noto_Sans_Arabic } from "next/font/google";
+import { site } from "../lib/site";
+import "../globals.css";
+import type { Locale } from "../lib/localization";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,7 +14,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
+export const baseMetadata: Metadata = {
   metadataBase: site.url,
   title: site.title,
   description: site.description,
@@ -26,9 +27,11 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     url: site.url,
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/opengraph-image"],
     title: site.title,
     description: site.description,
   },
@@ -36,13 +39,26 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+const arabic = Noto_Sans_Arabic({
+  variable: "--font-arabic",
+  subsets: ["arabic"],
+  display: "swap",
+});
+
+export default function DocumentLayout({
+  children,
+  locale,
+}: {
+  children: React.ReactNode;
+  locale: Locale;
+}) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      className={`${geistSans.variable} ${geistMono.variable} ${arabic.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className={`min-h-full locale-${locale}`}>{children}</body>
     </html>
   );
 }

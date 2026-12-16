@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:05.000
+ClinicBook · local application with seeded sample data.
+
+00:05.000 --> 00:19.000
+Browse a doctor profile, services, working hours, and available slots.
+
+00:19.000 --> 00:25.000
+A seeded patient selects a slot and confirms the appointment.
+
+00:25.000 --> 00:34.000
+The demo checkout uses a mock provider. No real money is charged.
+
+00:34.000 --> 00:39.000
+The patient dashboard shows the booked appointment and local notifications.

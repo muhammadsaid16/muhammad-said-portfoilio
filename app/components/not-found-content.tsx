@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mark } from "./components/brand";
+import { Mark } from "./brand";
 
 export default function NotFound() {
   return (

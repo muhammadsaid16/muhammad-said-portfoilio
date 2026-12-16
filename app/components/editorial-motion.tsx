@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "./locale-provider";
+
 import { usePrefersReducedMotion as useReducedMotion } from "./ui/use-motion-preference";
 
 import { useEffect, useRef, useState } from "react";
@@ -8,6 +10,7 @@ import { ScrollProgress } from "./ui/motion-primitives";
 
 /** Scoped progressive enhancement: the server-rendered content starts readable. */
 export function EditorialMotion() {
+  const { t } = useLocale();
   const marker = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
@@ -126,23 +129,23 @@ export function EditorialMotion() {
       <ScrollProgress />
       <button
         className="motion-toggle caption-2"
-        aria-label={
+        aria-label={t(
           reduced
             ? "Reduced motion enabled"
             : paused
               ? "Enable animations"
-              : "Pause animations"
-        }
+              : "Pause animations",
+        )}
         onClick={() => setPaused(!paused)}
         aria-pressed={paused}
         disabled={!!reduced}
-        title={
+        title={t(
           reduced
             ? "Reduced motion is enabled in your system settings"
             : paused
               ? "Enable animations"
-              : "Pause animations"
-        }
+              : "Pause animations",
+        )}
       >
         <span
           className={`motion-toggle-symbol ${disabled ? "is-paused" : ""}`}
@@ -151,7 +154,7 @@ export function EditorialMotion() {
           {disabled ? "Ⅱ" : "✳"}
         </span>
         <span className="motion-toggle-label">
-          {reduced ? "Reduced motion" : paused ? "Motion off" : "Motion on"}
+          {t(reduced ? "Reduced motion" : paused ? "Motion off" : "Motion on")}
         </span>
       </button>
     </>

@@ -1,3 +1,12 @@
+import { caseStudies } from "../lib/case-studies";
+import { DemoVideo } from "./demo-video";
+import { LocaleProvider } from "./locale-provider";
+import {
+  homePath,
+  projectPath,
+  localize,
+  type Locale,
+} from "../lib/localization";
 import Image from "next/image";
 import Link from "next/link";
 import { FoldArtwork, Icon, Mark } from "./brand";
@@ -14,41 +23,57 @@ import { Magnetic, TextEffect } from "./ui/motion-primitives";
 
 const github = "https://github.com/muhammadsaid16";
 const linkedin = "https://www.linkedin.com/in/mohamed-saeed-abkj3/";
-function SocialLinks() {
+function SocialLinks({ locale = "en" }: { locale?: Locale }) {
+  const t = localize(locale);
   return (
     <div className="social-links">
       <a href={github} target="_blank" rel="noreferrer">
-        GitHub <Icon name="code" />
+        {t("GitHub")}
+        <Icon name="code" />
       </a>
       <a href={linkedin} target="_blank" rel="noreferrer">
-        LinkedIn{" "}
+        {t("LinkedIn")}{" "}
         <span className="linkedin-icon" aria-hidden="true">
-          in
+          {t("in")}
         </span>
       </a>
     </div>
   );
 }
 
-function Header() {
+function Header({ locale = "en" }: { locale?: Locale }) {
+  const t = localize(locale);
   return (
     <header className="site-header">
-      <Link className="brand" href="/" aria-label="Muhammad Said home">
+      <Link
+        className="brand"
+        href={homePath(locale)}
+        aria-label={t("Muhammad Said home")}
+      >
         <Mark />
         <span>
-          Muhammad Said
+          {t("Muhammad Said")}
           <span className="brand-role caption-2">
-            Independent web developer
+            {t("Independent web developer")}
           </span>
         </span>
       </Link>
-      <nav className="desktop-nav" aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#credentials">Credentials</a>
+      <nav className="desktop-nav" aria-label={t("Main navigation")}>
+        <a href="#work">{t("Work")}</a>
+        <a href="#about">{t("About")}</a>
+        <a href="#credentials">{t("Credentials")}</a>
       </nav>
       <a className="header-contact button-sm" href="#contact">
-        Let’s talk <Icon name="plus" />
+        {t("Let’s talk")}
+        <Icon name="plus" />
+      </a>
+      <a
+        className="language-switch caption-1"
+        href={homePath(locale === "en" ? "ar" : "en")}
+        hrefLang={locale === "en" ? "ar" : "en"}
+        lang={locale === "en" ? "ar" : "en"}
+      >
+        {locale === "en" ? "العربية" : "English"}
       </a>
       <MobileMenu />
     </header>
@@ -64,88 +89,99 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Hero() {
+function Hero({ locale = "en" }: { locale?: Locale }) {
+  const t = localize(locale);
   return (
     <>
       <section className="hero hero-editorial">
         <div className="editorial-copy">
-          <SectionLabel>DEVELOPER. THINKER. ALWAYS A LEARNER.</SectionLabel>
+          <SectionLabel>
+            {t("DEVELOPER. THINKER. ALWAYS A LEARNER.")}
+          </SectionLabel>
           <h1 className="heading-display">
             <TextEffect
-              lines={["Good ideas.", "Thoughtfully", "built."]}
+              lines={[t("Good ideas."), t("Thoughtfully"), t("built.")]}
               accentLast
             />
             <span className="hero-asterisk" aria-hidden="true">
-              ✳
+              {t("✳")}
             </span>
           </h1>
           <p className="body-3 hero-description">
-            I’m Muhammad Said. I turn curiosity into useful digital experiences,
-            from the first interaction to the logic behind it.
+            {t(
+              "I’m Muhammad Said. I turn curiosity into useful digital experiences, from the first interaction to the logic behind it.",
+            )}
           </p>
           <div className="hero-actions">
             <Magnetic>
               <a href="#work" className="button">
-                Explore my work <Icon name="plus" />
+                {t("Explore my work")}
+                <Icon name="plus" />
               </a>
             </Magnetic>
             <span className="caption-2">
-              A little code.
-              <br />A lot of intention.
+              {t("A little code.")}
+              <br />
+              {t("A lot of intention.")}
             </span>
           </div>
         </div>
         <div className="hero-visual">
           <FoldArtwork />
           <div className="art-footnote caption-2">
-            <span>THINK IT. BUILD IT. MAKE IT BETTER.</span>
-            <span>MS / IDENTITY</span>
+            <span>{t("THINK IT. BUILD IT. MAKE IT BETTER.")}</span>
+            <span>{t("MS / IDENTITY")}</span>
           </div>
         </div>
       </section>
-      <ProofStrip />
+      <ProofStrip locale={locale} />
     </>
   );
 }
 
-function ProofStrip() {
+function ProofStrip({ locale = "en" }: { locale?: Locale }) {
+  const t = localize(locale);
   return (
     <div className="proof-strip">
       <span className="caption-2">
-        A foundation built on
+        {t("A foundation built on")}
         <br />
-        <strong>learning by doing.</strong>
+        <strong>{t("learning by doing.")}</strong>
       </span>
       <div className="proof-brand ibm-word">
-        IBM <span>SkillsBuild</span>
+        {t("IBM")}
+        <span>{t("SkillsBuild")}</span>
       </div>
       <div className="proof-brand helsinki-word">
         <span className="helsinki-symbol" aria-hidden="true">
-          H
+          {t("H")}
         </span>
         <span>
-          University
+          {t("University")}
           <br />
-          of Helsinki
+          {t("of Helsinki")}
         </span>
       </div>
       <div className="proof-brand nasa-word">
-        NASA<span>SPACE APPS CHALLENGE</span>
+        {t("NASA")}
+        <span>{t("SPACE APPS CHALLENGE")}</span>
       </div>
       <a className="proof-link caption-1" href="#credentials">
-        View credentials <Icon name="plus" />
+        {t("View credentials")}
+        <Icon name="plus" />
       </a>
     </div>
   );
 }
 
-function Work() {
+function Work({ locale = "en" }: { locale?: Locale }) {
+  const t = localize(locale);
   return (
     <section className="section work-section" id="work">
       <div className="section-heading">
         <div>
-          <SectionLabel>SELECTED WORK</SectionLabel>
-          <h2 className="heading-2">Ideas out in the world.</h2>
+          <SectionLabel>{t("SELECTED WORK")}</SectionLabel>
+          <h2 className="heading-2">{t("Ideas out in the world.")}</h2>
         </div>
         <a
           className="text-link"
@@ -153,7 +189,8 @@ function Work() {
           target="_blank"
           rel="noreferrer"
         >
-          More on GitHub <Icon name="code" />
+          {t("More on GitHub")}
+          <Icon name="code" />
         </a>
       </div>
       <div className="projects-grid">
@@ -166,8 +203,10 @@ function Work() {
               className={`project-art project-${project.id}`}
               aria-label={
                 project.liveUrl
-                  ? `Visit ${project.name} live website`
-                  : `Explore ${project.name} source code on GitHub`
+                  ? t("Visit {name} live website", { name: project.name })
+                  : t("Explore {name} source code on GitHub", {
+                      name: project.name,
+                    })
               }
             >
               <Image
@@ -186,10 +225,10 @@ function Work() {
             <div className="project-meta">
               <span className="caption-2">
                 {project.liveUrl
-                  ? "IN ACTIVE DEVELOPMENT"
+                  ? t("IN ACTIVE DEVELOPMENT")
                   : project.status === "not-deployed"
-                    ? "NOT DEPLOYED"
-                    : "SOURCE AVAILABLE"}
+                    ? t("NOT DEPLOYED")
+                    : t("SOURCE AVAILABLE")}
               </span>
               <a
                 href={project.liveUrl ?? project.repoUrl}
@@ -198,11 +237,11 @@ function Work() {
                 className="project-live caption-1"
                 aria-label={
                   project.liveUrl
-                    ? `Open ${project.name} live site`
-                    : `View ${project.name} source code`
+                    ? t("Open {name} live site", { name: project.name })
+                    : t("View {name} source code", { name: project.name })
                 }
               >
-                {project.liveUrl ? "View live site" : "View source"}{" "}
+                {project.liveUrl ? t("View live site") : t("View source")}{" "}
                 <Icon name={project.liveUrl ? "globe" : "code"} />
               </a>
             </div>
@@ -214,24 +253,42 @@ function Work() {
                   target="_blank"
                   rel="noreferrer"
                   className="icon-button"
-                  aria-label={`View ${project.name} source code`}
+                  aria-label={t("View {name} source code", {
+                    name: project.name,
+                  })}
                 >
                   <Icon name="code" />
                 </a>
               )}
             </div>
             <p className="project-tagline title-3" dir="auto">
-              {project.tagline}
+              {t(project.tagline)}
             </p>
-            <p className="body-3">{project.description}</p>
+            <p className="body-3">{t(project.description)}</p>
             <ul
               className="skill-tags project-stack"
-              aria-label={`${project.name} technologies`}
+              aria-label={t("{name} technologies", { name: project.name })}
             >
               {project.stack.map((tool) => (
                 <li key={tool}>{tool}</li>
               ))}
             </ul>
+            {caseStudies.some((story) => story.slug === project.id) && (
+              <Link
+                className="text-link project-story-link"
+                href={projectPath(locale, project.id)}
+              >
+                {t("Read project story")} <Icon name="plus" />
+              </Link>
+            )}
+            {project.id === "clinicbook" && (
+              <details className="project-demo">
+                <summary className="text-link">
+                  {t("Watch demo")} <Icon name="plus" />
+                </summary>
+                <DemoVideo project="clinicbook" locale={locale} />
+              </details>
+            )}
           </article>
         ))}
       </div>
@@ -239,58 +296,63 @@ function Work() {
   );
 }
 
-function About() {
+function About({ locale = "en" }: { locale?: Locale }) {
+  const t = localize(locale);
   return (
     <section className="section about-section" id="about">
       <div className="about-heading">
-        <SectionLabel>A LITTLE ABOUT ME</SectionLabel>
+        <SectionLabel>{t("A LITTLE ABOUT ME")}</SectionLabel>
         <h2 className="heading-2">
-          The person
+          {t("The person")}
           <br />
-          behind the pixels.
+          {t("behind the pixels.")}
         </h2>
         <div className="about-monogram">
           <Mark />
           <span className="caption-2">
-            Muhammad Said
+            {t("Muhammad Said")}
             <br />
-            Developer & curious human
+            {t("Developer & curious human")}
           </span>
         </div>
       </div>
       <div className="about-copy">
         <p className="about-lead heading-5">
-          I like making complicated things feel simple. And making simple things
-          feel considered.
+          {t(
+            "I like making complicated things feel simple. And making simple things feel considered.",
+          )}
         </p>
         <p className="body-3">
-          I’m a frontend first full stack developer. I build polished products,
-          developer tools, and web applications, from responsive interfaces to
-          local data and the services behind them.
+          {t(
+            "I’m a frontend first full stack developer. I build polished products, developer tools, and web applications, from responsive interfaces to local data and the services behind them.",
+          )}
         </p>
         <p className="body-3">
-          Learning is part of my process. From IBM SkillsBuild and Claude Academy
-          to Full Stack Open and NASA Space Apps, I keep finding new ways to turn
-          what I know into something useful.
+          {t(
+            "Learning is part of my process. From IBM SkillsBuild and Claude Academy to Full Stack Open and NASA Space Apps, I keep finding new ways to turn what I know into something useful.",
+          )}
         </p>
         <SkillsPanel />
-        <SocialLinks />
+        <SocialLinks locale={locale} />
       </div>
     </section>
   );
 }
 
-function Credentials() {
+function Credentials({ locale = "en" }: { locale?: Locale }) {
+  const t = localize(locale);
   const heading = (
     <div className="section-heading">
       <div>
-        <SectionLabel>CONTINUOUSLY LEARNING</SectionLabel>
-        <h2 className="heading-2">Curiosity, with credentials.</h2>
+        <SectionLabel>{t("CONTINUOUSLY LEARNING")}</SectionLabel>
+        <h2 className="heading-2">{t("Curiosity, with credentials.")}</h2>
       </div>
       <p className="body-3">
-        {certificates.length} milestones. One ongoing journey.
+        {t("{count} milestones. One ongoing journey.", {
+          count: certificates.length,
+        })}
         <br />
-        Explore the learning behind the work.
+        {t("Explore the learning behind the work.")}
       </p>
     </div>
   );
@@ -298,47 +360,50 @@ function Credentials() {
     <div className="credentials-note caption-2">
       <Icon name="check" />
       <span>
-        Original certificates and badges included. IBM and Claude Academy
-        credentials link directly to verification.
+        {t(
+          "Original certificates and badges included. IBM and Claude Academy credentials link directly to verification.",
+        )}
       </span>
     </div>
   );
   return <CertificateGallery heading={heading} footer={footer} />;
 }
 
-function Contact() {
+function Contact({ locale = "en" }: { locale?: Locale }) {
+  const t = localize(locale);
   return (
     <section className="contact-section section" id="contact">
       <div>
-        <SectionLabel>HAVE SOMETHING IN MIND?</SectionLabel>
+        <SectionLabel>{t("HAVE SOMETHING IN MIND?")}</SectionLabel>
         <h2 className="heading-1">
-          Good things start
+          {t("Good things start")}
           <br />
-          with a hello.
+          {t("with a hello.")}
         </h2>
         <p className="body-3">
-          An idea, a collaboration, or a conversation.
+          {t("An idea, a collaboration, or a conversation.")}
           <br />
-          I’d love to hear what you’re thinking.
+          {t("I’d love to hear what you’re thinking.")}
         </p>
         <Magnetic>
           <a className="button" href="mailto:newmosaeed@gmail.com">
-            Let’s talk <Icon name="mail" />
+            {t("Let’s talk")}
+            <Icon name="mail" />
           </a>
         </Magnetic>
       </div>
       <div className="contact-details">
-        <span className="eyebrow">DROP ME A LINE</span>
+        <span className="eyebrow">{t("DROP ME A LINE")}</span>
         <a className="contact-email title-1" href="mailto:newmosaeed@gmail.com">
-          newmosaeed@gmail.com
+          {t("newmosaeed@gmail.com")}
         </a>
-        <SocialLinks />
+        <SocialLinks locale={locale} />
         <div className="contact-signoff">
           <Icon name="spark" />
           <p className="body-3">
-            Built with care.
+            {t("Built with care.")}
             <br />
-            Always room to grow.
+            {t("Always room to grow.")}
           </p>
         </div>
       </div>
@@ -346,72 +411,105 @@ function Contact() {
   );
 }
 
-export default function Portfolio() {
+function Availability({ locale }: { locale: Locale }) {
+  const t = localize(locale);
   return (
-    <div className="portfolio">
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <EditorialMotion />
-      <div className="page-shell">
-        <Header />
-        <main id="main">
-          <Hero />
-          <Work />
-          <div className="tagline-section">
-            <SectionLabel>A SIMPLE APPROACH</SectionLabel>
-            <Tagline>
-              Stay curious. Build with intention. Make something that makes a
-              difference.
-            </Tagline>
-            <span className="tagline-signature caption-1">
-              THE WAY I LIKE TO WORK.
-            </span>
-          </div>
-          <About />
-          <Credentials />
-          <section className="section experiments-section" id="experiments">
-            <div className="section-heading">
-              <div>
-                <SectionLabel>THE PLAYGROUND</SectionLabel>
-                <h2 className="heading-2">A little room to experiment.</h2>
-              </div>
-              <span className="caption-2">GO ON. TRY SOMETHING.</span>
-            </div>
-            <Experiments />
-          </section>
-          <section className="section faq-section">
-            <div>
-              <SectionLabel>BEFORE YOU ASK</SectionLabel>
-              <h2 className="heading-3">A few more things.</h2>
-            </div>
-            <div className="faq-list">
-              {faqs.map(([q, a]) => (
-                <details key={q}>
-                  <summary className="title-3">
-                    {q}
-                    <Icon name="plus" />
-                  </summary>
-                  <p className="body-3">{a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-          <Contact />
-        </main>
-        <footer className="site-footer">
-          <a className="brand footer-brand" href="#main">
-            <Mark />
-            <span>Muhammad Said</span>
-          </a>
-          <span className="caption-2">
-            © 2026 Muhammad Said. Made with intention.
-          </span>
-          <a className="caption-1" href="#main">
-            Back to top <Icon name="plus" />
-          </a>
-        </footer>
+    <section id="opportunities" className="section availability-section">
+      <div>
+        <SectionLabel>{t("LET’S BUILD SOMETHING USEFUL")}</SectionLabel>
+        <h2 className="heading-2">{t("Open to the next opportunity.")}</h2>
+        <p className="body-3">
+          {t(
+            "Frontend and full stack work, from interface details to the services behind them.",
+          )}
+        </p>
       </div>
-    </div>
+      <div className="availability-actions">
+        <a
+          className="button"
+          href="mailto:newmosaeed@gmail.com?subject=Work%20opportunity"
+        >
+          {t("Discuss an opportunity")} <Icon name="mail" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export default function Portfolio({ locale = "en" }: { locale?: Locale }) {
+  const t = localize(locale);
+  return (
+    <LocaleProvider locale={locale}>
+      <div className="portfolio">
+        <a className="skip-link" href="#main">
+          {t("Skip to content")}
+        </a>
+        <EditorialMotion />
+        <div className="page-shell">
+          <Header locale={locale} />
+          <main id="main">
+            <Hero locale={locale} />
+            <Work locale={locale} />
+            <div className="tagline-section">
+              <SectionLabel>{t("A SIMPLE APPROACH")}</SectionLabel>
+              <Tagline>
+                {t(
+                  "Stay curious. Build with intention. Make something that makes a difference.",
+                )}
+              </Tagline>
+              <span className="tagline-signature caption-1">
+                {t("THE WAY I LIKE TO WORK.")}
+              </span>
+            </div>
+            <About locale={locale} />
+            <Credentials locale={locale} />
+            <section className="section experiments-section" id="experiments">
+              <div className="section-heading">
+                <div>
+                  <SectionLabel>{t("THE PLAYGROUND")}</SectionLabel>
+                  <h2 className="heading-2">
+                    {t("A little room to experiment.")}
+                  </h2>
+                </div>
+                <span className="caption-2">{t("GO ON. TRY SOMETHING.")}</span>
+              </div>
+              <Experiments />
+            </section>
+            <section className="section faq-section">
+              <div>
+                <SectionLabel>{t("BEFORE YOU ASK")}</SectionLabel>
+                <h2 className="heading-3">{t("A few more things.")}</h2>
+              </div>
+              <div className="faq-list">
+                {faqs.map(([q, a]) => (
+                  <details key={t(q)}>
+                    <summary className="title-3">
+                      {t(q)}
+                      <Icon name="plus" />
+                    </summary>
+                    <p className="body-3">{t(a)}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+            <Availability locale={locale} />
+            <Contact locale={locale} />
+          </main>
+          <footer className="site-footer">
+            <a className="brand footer-brand" href="#main">
+              <Mark />
+              <span>{t("Muhammad Said")}</span>
+            </a>
+            <span className="caption-2">
+              {t("© 2026 Muhammad Said. Made with intention.")}
+            </span>
+            <a className="caption-1" href="#main">
+              {t("Back to top")}
+              <Icon name="plus" />
+            </a>
+          </footer>
+        </div>
+      </div>
+    </LocaleProvider>
   );
 }

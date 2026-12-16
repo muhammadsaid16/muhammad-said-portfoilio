@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "./locale-provider";
+
 import {
   useEffect,
   useRef,
@@ -26,6 +28,7 @@ export function CertificateRail({
   count: number;
   filterKey: string;
 }) {
+  const { locale, t } = useLocale();
   const scene = useRef<HTMLElement>(null);
   const sticky = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
@@ -231,7 +234,7 @@ export function CertificateRail({
       ref={scene}
       className="section credentials-section credentials-scroll-section"
       id="credentials"
-      aria-label="Credentials"
+      aria-label={t("Credentials")}
     >
       <div ref={sticky} className="credentials-sticky">
         {heading}
@@ -239,9 +242,10 @@ export function CertificateRail({
         <div
           ref={viewport}
           className="certificate-viewport"
+          dir="ltr"
           role="region"
           aria-roledescription="carousel"
-          aria-label="Certificate collection"
+          aria-label={t("Certificate collection")}
           onKeyDown={keyDown}
           onFocusCapture={(event) => {
             const card = (event.target as HTMLElement).closest(
@@ -259,22 +263,25 @@ export function CertificateRail({
             {children}
           </div>
         </div>
-        <div className="certificate-rail-controls">
-          <span className="rail-instruction caption-2">
-            {linked ? "Scroll down to explore" : "Explore the certificates"}
+        <div className="certificate-rail-controls" dir="ltr">
+          <span
+            className="rail-instruction caption-2"
+            dir={locale === "ar" ? "rtl" : "ltr"}
+          >
+            {t(linked ? "Scroll down to explore" : "Explore the certificates")}
           </span>
           <div className="rail-progress" aria-hidden="true">
             <span ref={progress} />
           </div>
           <span className="rail-counter caption-1">
             <span>{String(active + 1).padStart(2, "0")}</span>
-            <span aria-hidden="true">/</span>
+            <span aria-hidden="true">{t("/")}</span>
             {String(count).padStart(2, "0")}
           </span>
           <div className="rail-buttons">
             <button
               className="icon-button"
-              aria-label="Previous certificates"
+              aria-label={t("Previous certificates")}
               disabled={active === 0}
               onClick={() =>
                 navigation.current(position.current - cardStep.current)
@@ -293,7 +300,7 @@ export function CertificateRail({
             </button>
             <button
               className="icon-button"
-              aria-label="Next certificates"
+              aria-label={t("Next certificates")}
               disabled={active === count - 1}
               onClick={() =>
                 navigation.current(position.current + cardStep.current)
