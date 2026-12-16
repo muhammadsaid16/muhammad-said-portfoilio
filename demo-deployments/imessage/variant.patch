@@ -1,0 +1,197 @@
+--- a/package.json
++++ b/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "@imessage/web",
++  "name": "imessage-muhammadsaid-demo",
+   "version": "1.0.0",
+   "private": true,
+   "scripts": {
+@@ -10,7 +10,6 @@
+   },
+   "dependencies": {
+     "@phosphor-icons/react": "^2.1.10",
+-    "@imessage/contracts": "*",
+     "@tailwindcss/postcss": "^4.1.18",
+     "dexie": "^4.3.0",
+     "dexie-react-hooks": "^4.2.0",
+@@ -26,6 +25,10 @@
+     "@opennextjs/cloudflare": "^1.21.0",
+     "@types/react": "^19.2.0",
+     "@types/react-dom": "^19.2.0",
+-    "wrangler": "^4.173.1"
++    "typescript": "^5.9.3",
++    "@types/node": "^24"
++  },
++  "engines": {
++    "node": "24.x"
+   }
+ }
+--- a/next.config.ts
++++ b/next.config.ts
+@@ -1,21 +1,3 @@
+ import type { NextConfig } from 'next';
+-import { resolve } from 'node:path';
+-const config: NextConfig = {
+-  poweredByHeader: false,
+-  async headers() {
+-    return [
+-      {
+-        source: '/:path*',
+-        headers: [
+-          { key: 'X-Content-Type-Options', value: 'nosniff' },
+-          { key: 'X-Frame-Options', value: 'DENY' },
+-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+-        ],
+-      },
+-    ];
+-  },
+-  transpilePackages: ['@imessage/contracts'],
+-  turbopack: { root: resolve(__dirname, '../..') },
+-};
++const config: NextConfig = { poweredByHeader: false, turbopack: { root: process.cwd() } };
+ export default config;
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -4,10 +4,11 @@
+ import './globals.css';
+ import OfflineShell from '@/components/offline-shell';
+ export const metadata: Metadata = {
+-  title: 'Imessage · A space for your team',
++  title: 'Imessage · Public browser demo',
+   description:
+     'Your team, in sync. A local first workspace for dependable conversations, online or offline.',
+   applicationName: 'Imessage',
++  robots: { index: false, follow: false },
+   icons: { icon: '/icon.svg' },
+ };
+ export default async function RootLayout({ children }: { children: React.ReactNode }) {
+--- a/components/workspace-app.tsx
++++ b/components/workspace-app.tsx
+@@ -44,7 +44,7 @@
+ import { MessageComposer } from './message-composer';
+ import { useMessageComposer } from '@/lib/use-message-composer';
+ import { type CachedMessage } from '@/lib/store';
+-import type { Member } from '@imessage/contracts';
++import type { Member } from '@/lib/contracts';
+ type Modal = WorkspaceModal | null;
+ export default function WorkspaceApp() {
+   const e = useEngine();
+@@ -180,6 +180,7 @@
+     e.setChannelId(channels.find((c) => c.id === remembered)?.id ?? channels[0]?.id ?? '');
+   };
+   const open = (m: Modal) => {
++    if (m === 'auth') { setToast('Public browser demo: sample data only. Messages stay in this browser; server sign-in is disabled.'); return; }
+     setFormError('');
+     setModal(m);
+     setThreadId(null);
+@@ -918,7 +919,7 @@
+           >
+             {e.demo ? (
+               <>
+-                <span>Make it your workspace</span>
++                <span>About this browser demo</span>
+                 <ArrowSquareOut size={12} />
+               </>
+             ) : (
+--- a/components/offline-shell.tsx
++++ b/components/offline-shell.tsx
+@@ -1,16 +1 @@
+-'use client';
+-import { useEffect } from 'react';
+-export default function OfflineShell() {
+-  useEffect(() => {
+-    if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
+-    void navigator.serviceWorker
+-      .register('/sw.js')
+-      .then(() => navigator.serviceWorker.ready)
+-      .then((registration) => {
+-        const urls = performance.getEntriesByType('resource').map((r) => r.name);
+-        registration.active?.postMessage({ type: 'CACHE_ASSETS', urls });
+-      })
+-      .catch(() => {});
+-  }, []);
+-  return null;
+-}
++export default function OfflineShell() { return null; }
+--- a/lib/api.ts
++++ b/lib/api.ts
+@@ -1,5 +1,5 @@
+-import type { Session } from '@imessage/contracts';
+-export const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
++import type { Session } from '@/lib/contracts';
++export const API = ''; 
+ let session: Session | null = null;
+ let refreshing: Promise<void> | null = null;
+ let generation = 0;
+@@ -16,20 +16,8 @@
+     window.dispatchEvent(new Event('pulse-session'));
+   }
+ }
+-export async function restoreSession() {
+-  try {
+-    const stored = JSON.parse(localStorage.getItem('pulse-session') ?? 'null');
+-    if (!stored?.user?.id || !stored.user.name || !stored.user.email) return null;
+-    session = { user: stored.user, accessToken: '' };
+-    // This also removes legacy tokens written by earlier versions.
+-    localStorage.setItem('pulse-session', JSON.stringify({ user: stored.user }));
+-    if (navigator.onLine) await refreshSession();
+-  } catch (error) {
+-    if (error instanceof ApiError && error.status === 401) return null;
+-    // Retain only identity during a network outage so cached conversations work.
+-  }
+-  return session;
+-}
++// Public demo never restores credentials or connects to a server.
++export async function restoreSession(): Promise<Session | null> { return null; }
+ export class ApiError extends Error {
+   constructor(
+     message: string,
+--- a/lib/store.ts
++++ b/lib/store.ts
+@@ -1,5 +1,5 @@
+ import Dexie, { type EntityTable } from 'dexie';
+-import type { LocalMessage, ChannelEvent, Message } from '@imessage/contracts';
++import type { LocalMessage, ChannelEvent, Message } from '@/lib/contracts';
+ export interface CachedMessage extends LocalMessage {
+   key: string;
+   revision: string;
+--- a/lib/use-engine.ts
++++ b/lib/use-engine.ts
+@@ -14,7 +14,7 @@
+   Ack,
+   ReadReceipt,
+   Role,
+-} from '@imessage/contracts';
++} from '@/lib/contracts';
+ import { db, applyEvents, cacheMessages, cursorKey, messageKey, type CachedMessage } from './store';
+ import {
+   API,
+--- a/lib/use-message-composer.ts
++++ b/lib/use-message-composer.ts
+@@ -1,7 +1,7 @@
+ 'use client';
+ 
+ import { useEffect, useRef, useState } from 'react';
+-import type { Member } from '@imessage/contracts';
++import type { Member } from '@/lib/contracts';
+ import { encodeMentionDraft } from './mention-draft';
+ 
+ export function useMessageComposer({
+--- a/lib/mention-draft.ts
++++ b/lib/mention-draft.ts
+@@ -1,4 +1,4 @@
+-import type { Member } from '@imessage/contracts';
++import type { Member } from '@/lib/contracts';
+ 
+ export function mentionLabel(id: string, members: Member[]) {
+   const member = members.find((member) => member.id === id.toLowerCase());
+--- a/lib/demo.ts
++++ b/lib/demo.ts
+@@ -1,4 +1,4 @@
+-import type { Channel, Member, Message, Workspace } from '@imessage/contracts';
++import type { Channel, Member, Message, Workspace } from '@/lib/contracts';
+ import { db, cacheMessages } from './store';
+ export const demoUser = {
+   id: '00000000-0000-4000-8000-000000000001',

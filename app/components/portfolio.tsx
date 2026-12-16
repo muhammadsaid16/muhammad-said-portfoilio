@@ -1,3 +1,5 @@
+import { ProjectCatalog } from "./project-catalog";
+import { categoriesByProject } from "../lib/project-categories";
 import { caseStudies } from "../lib/case-studies";
 import { DemoVideo } from "./demo-video";
 import { LocaleProvider } from "./locale-provider";
@@ -193,105 +195,144 @@ function Work({ locale = "en" }: { locale?: Locale }) {
           <Icon name="code" />
         </a>
       </div>
-      <div className="projects-grid">
-        {projects.map((project) => (
-          <article className="project-card" key={project.id}>
-            <a
-              href={project.liveUrl ?? project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className={`project-art project-${project.id}`}
-              aria-label={
-                project.liveUrl
-                  ? t("Visit {name} live website", { name: project.name })
-                  : t("Explore {name} source code on GitHub", {
-                      name: project.name,
-                    })
-              }
-            >
-              <Image
-                src={project.screenshot}
-                width={1280}
-                height={633}
-                alt={
-                  project.imageAlt ?? `${project.name} — application screenshot`
-                }
-                sizes="(max-width: 760px) 90vw, (max-width: 1440px) 46vw, 624px"
-              />
-              <span className="project-open">
-                <Icon name="plus" />
-              </span>
-            </a>
-            <div className="project-meta">
-              <span className="caption-2">
-                {project.liveUrl
-                  ? t("IN ACTIVE DEVELOPMENT")
-                  : project.status === "not-deployed"
-                    ? t("NOT DEPLOYED")
-                    : t("SOURCE AVAILABLE")}
-              </span>
+      <ProjectCatalog
+        items={projects.map((project) => ({
+          id: project.id,
+          stack: project.stack,
+          categories: categoriesByProject[project.id] ?? [],
+          card: (
+            <article className="project-card" key={project.id}>
               <a
-                href={project.liveUrl ?? project.repoUrl}
+                href={project.demoUrl ?? project.liveUrl ?? project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="project-live caption-1"
+                className={`project-art project-${project.id}`}
                 aria-label={
-                  project.liveUrl
-                    ? t("Open {name} live site", { name: project.name })
-                    : t("View {name} source code", { name: project.name })
+                  project.demoUrl
+                    ? t("Explore {name} browser demo", { name: project.name })
+                    : project.liveUrl
+                      ? t("Visit {name} live website", { name: project.name })
+                      : t("Explore {name} source code on GitHub", {
+                          name: project.name,
+                        })
                 }
               >
-                {project.liveUrl ? t("View live site") : t("View source")}{" "}
-                <Icon name={project.liveUrl ? "globe" : "code"} />
+                <Image
+                  src={project.screenshot}
+                  width={1280}
+                  height={633}
+                  alt={
+                    project.imageAlt ??
+                    `${project.name} — application screenshot`
+                  }
+                  sizes="(max-width: 760px) 90vw, (max-width: 1440px) 46vw, 624px"
+                />
+                <span className="project-open">
+                  <Icon name="plus" />
+                </span>
               </a>
-            </div>
-            <div className="project-title">
-              <h3 className="heading-4">{project.name}</h3>
-              {project.repoUrl && project.liveUrl && (
+              <div className="project-meta">
+                <span className="caption-2">
+                  {project.demoUrl
+                    ? t("BROWSER DEMO AVAILABLE")
+                    : project.liveUrl
+                      ? t("IN ACTIVE DEVELOPMENT")
+                      : project.status === "not-deployed"
+                        ? t("NOT DEPLOYED")
+                        : t("SOURCE AVAILABLE")}
+                </span>
                 <a
-                  href={project.repoUrl}
+                  href={project.demoUrl ?? project.liveUrl ?? project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="icon-button"
-                  aria-label={t("View {name} source code", {
+                  className="project-live caption-1"
+                  aria-label={
+                    project.demoUrl
+                      ? `${t("Try browser demo")} — ${project.name}`
+                      : project.liveUrl
+                        ? t("Open {name} live site", { name: project.name })
+                        : t("View {name} source code", { name: project.name })
+                  }
+                >
+                  {project.demoUrl
+                    ? t("Try browser demo")
+                    : project.liveUrl
+                      ? t("View live site")
+                      : t("View source")}{" "}
+                  <Icon
+                    name={project.liveUrl || project.demoUrl ? "globe" : "code"}
+                  />
+                </a>
+              </div>
+              {project.demoUrl && (
+                <p className="caption-2 project-demo-note">
+                  {t("Browser demo · Local sample data")}
+                </p>
+              )}
+              <div className="project-title">
+                <h3 className="heading-4">{project.name}</h3>
+                {project.repoUrl && (project.liveUrl || project.demoUrl) && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="icon-button"
+                    aria-label={t("View {name} source code", {
+                      name: project.name,
+                    })}
+                  >
+                    <Icon name="code" />
+                  </a>
+                )}
+              </div>
+              <p className="project-tagline title-3" dir="auto">
+                {t(project.tagline)}
+              </p>
+              <p className="body-3">{t(project.description)}</p>
+              <ul
+                className="skill-tags project-stack"
+                aria-label={t("{name} technologies", { name: project.name })}
+              >
+                {project.stack.map((tool) => (
+                  <li key={tool}>{tool}</li>
+                ))}
+              </ul>
+              <div className="project-extra-actions">
+                <Link
+                  className="text-link project-story-link"
+                  href={projectPath(locale, project.id)}
+                >
+                  {t(
+                    caseStudies.some((story) => story.slug === project.id)
+                      ? "Read project story"
+                      : "Project overview",
+                  )}{" "}
+                  <Icon name="plus" />
+                </Link>
+                <a
+                  className="text-link caption-1 project-share-link"
+                  href={`/social/projects/${project.id}.png`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={t("Open {name} sharing image", {
                     name: project.name,
                   })}
                 >
-                  <Icon name="code" />
+                  {t("Sharing image")} <Icon name="download" />
                 </a>
+              </div>
+              {project.id === "clinicbook" && (
+                <details className="project-demo">
+                  <summary className="text-link">
+                    {t("Watch demo")} <Icon name="plus" />
+                  </summary>
+                  <DemoVideo project="clinicbook" locale={locale} />
+                </details>
               )}
-            </div>
-            <p className="project-tagline title-3" dir="auto">
-              {t(project.tagline)}
-            </p>
-            <p className="body-3">{t(project.description)}</p>
-            <ul
-              className="skill-tags project-stack"
-              aria-label={t("{name} technologies", { name: project.name })}
-            >
-              {project.stack.map((tool) => (
-                <li key={tool}>{tool}</li>
-              ))}
-            </ul>
-            {caseStudies.some((story) => story.slug === project.id) && (
-              <Link
-                className="text-link project-story-link"
-                href={projectPath(locale, project.id)}
-              >
-                {t("Read project story")} <Icon name="plus" />
-              </Link>
-            )}
-            {project.id === "clinicbook" && (
-              <details className="project-demo">
-                <summary className="text-link">
-                  {t("Watch demo")} <Icon name="plus" />
-                </summary>
-                <DemoVideo project="clinicbook" locale={locale} />
-              </details>
-            )}
-          </article>
-        ))}
-      </div>
+            </article>
+          ),
+        }))}
+      />
     </section>
   );
 }
@@ -411,6 +452,69 @@ function Contact({ locale = "en" }: { locale?: Locale }) {
   );
 }
 
+function Services({ locale }: { locale: Locale }) {
+  const t = localize(locale);
+  const services = [
+    {
+      icon: "layers" as const,
+      title: "Interfaces that feel considered.",
+      description:
+        "Responsive React and Next.js interfaces, accessible components, and clear interaction states.",
+      proof: "See the messaging workspace",
+      slug: "imessage",
+    },
+    {
+      icon: "code" as const,
+      title: "Applications beyond the screen.",
+      description:
+        "Full stack workflows connecting the interface to APIs, relational data, and real time updates.",
+      proof: "Explore the system decisions",
+      slug: "imessage",
+    },
+    {
+      icon: "globe" as const,
+      title: "Useful, even without a connection.",
+      description:
+        "Local data, offline workflows, and browser based tools that keep personal information on the device.",
+      proof: "Explore local processing",
+      slug: "quran-cognitive-os",
+    },
+  ];
+  return (
+    <section className="section services-section" id="services">
+      <div className="section-heading">
+        <div>
+          <SectionLabel>{t("WHAT I CAN HELP WITH")}</SectionLabel>
+          <h2 className="heading-2">
+            {t("From a useful idea to a working product.")}
+          </h2>
+        </div>
+        <a className="text-link" href="#contact">
+          {t("Discuss your project")} <Icon name="plus" />
+        </a>
+      </div>
+      <div className="services-grid">
+        {services.map((service, index) => (
+          <article className="service-card" key={service.title}>
+            <div className="service-number">
+              <span className="caption-2">0{index + 1}</span>
+              <Icon name={service.icon} />
+            </div>
+            <h3 className="heading-5">{t(service.title)}</h3>
+            <p className="body-3">{t(service.description)}</p>
+            <Link
+              className="text-link caption-1"
+              href={projectPath(locale, service.slug)}
+            >
+              {t(service.proof)} <Icon name="plus" />
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Availability({ locale }: { locale: Locale }) {
   const t = localize(locale);
   return (
@@ -492,6 +596,7 @@ export default function Portfolio({ locale = "en" }: { locale?: Locale }) {
                 ))}
               </div>
             </section>
+            <Services locale={locale} />
             <Availability locale={locale} />
             <Contact locale={locale} />
           </main>

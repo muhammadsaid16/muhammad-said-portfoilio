@@ -1,0 +1,4 @@
+'use client';
+export function DemoNotice() {
+  return <aside className="public-demo-notice" aria-label="Browser sandbox notice"><div><strong>Browser sandbox</strong><span>Sample accounts only. Data stays in this browser. No real appointments or charges.</span><a href="/login">Choose a sample role</a><button type="button" onClick={() => { localStorage.removeItem('clinicbook-public-demo-v1'); location.assign('/'); }}>Reset sample data</button><a href="https://github.com/muhammadsaid16/ClinicBook" target="_blank" rel="noreferrer">Full source</a></div></aside>;
+}

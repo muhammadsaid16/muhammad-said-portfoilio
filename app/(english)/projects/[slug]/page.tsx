@@ -1,7 +1,7 @@
-import { caseStudies } from "../../../lib/case-studies";
+import { projects } from "../../../lib/content";
 import { ProjectStory, storyMetadata } from "../../../components/project-story";
 export function generateStaticParams() {
-  return caseStudies.map(({ slug }) => ({ slug }));
+  return projects.map(({ id }) => ({ slug: id }));
 }
 export async function generateMetadata({
   params,

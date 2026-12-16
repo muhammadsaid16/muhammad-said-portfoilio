@@ -1,0 +1,134 @@
+// Browser sandbox adapter for the original ClinicBook frontend.
+// No server, authentication security, payment processing, or shared patient data.
+import { ApiError, type SafeUser, type Clinic, type Doctor, type MedicalService, type Booking, type Payment, type Review, type AppNotification } from './api';
+const KEY = 'clinicbook-public-demo-v1';
+type State = { user: SafeUser | null; clinics: Clinic[]; doctors: Doctor[]; services: MedicalService[]; bookings: Booking[]; payments: Payment[]; reviews: Review[]; notifications: AppNotification[] };
+const now = () => new Date().toISOString();
+const id = () => crypto.randomUUID();
+const user = (role: SafeUser['role']): SafeUser => ({ id: `demo-${role.toLowerCase()}`, role, email: `${role.toLowerCase()}@clinicbook.dev`, fullName: role === 'PATIENT' ? 'Demo Patient' : role === 'DOCTOR' ? 'Dr. Sara Ahmed' : 'Demo Admin', phone: null, isEmailVerified: true, createdAt: now() });
+function initial(): State {
+  const clinic: Clinic = { id: 'smile-dental', name: 'Smile Dental Center (sample)', address: 'Sample clinic · Cairo', phone: null, email: null, ownerId: 'demo-admin', createdAt: now() };
+  const docUser = user('DOCTOR');
+  const doctor: Doctor = { id: 'sara-ahmed', userId: docUser.id, clinicId: clinic.id, specialty: 'Dentistry', consultationFeeCents: 50000, bio: 'Sample doctor profile for exploring the booking interface.', isAccepting: true, avgRating: null, reviewsCount: 0, user: docUser, clinic, workingHours: Array.from({ length: 7 }, (_, dayOfWeek) => ({ id: `hours-${dayOfWeek}`, doctorId: 'sara-ahmed', dayOfWeek, startTime: '09:00', endTime: '17:00' })) };
+  return { user: null, clinics: [clinic], doctors: [doctor], services: [{ id: 'consultation', clinicId: clinic.id, name: 'Consultation', description: 'Sample consultation', durationMinutes: 30, priceCents: 50000, isActive: true }, { id: 'cleaning', clinicId: clinic.id, name: 'Teeth Cleaning', description: 'Sample service', durationMinutes: 60, priceCents: 80000, isActive: true }], bookings: [], payments: [], reviews: [], notifications: [] };
+}
+function load(): State {
+  if (typeof window === 'undefined') throw new ApiError(400, 'Open the browser demo to continue.');
+  try { const raw = localStorage.getItem(KEY); if (raw) { const state = JSON.parse(raw) as State; if (Array.isArray(state.clinics) && Array.isArray(state.doctors) && Array.isArray(state.bookings) && Array.isArray(state.notifications) && Array.isArray(state.services) && Array.isArray(state.payments) && Array.isArray(state.reviews)) return state; } } catch { /* Reset invalid local demo data. */ }
+  return initial();
+}
+function save(state: State) {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { throw new ApiError(507, 'Browser storage is unavailable. Enable local storage or reset the demo.'); }
+  queueMicrotask(() => window.dispatchEvent(new Event('clinicbook-demo-update')));
+}
+function requireRole(state: State, roles: SafeUser['role'][]): SafeUser {
+  if (!state.user) throw new ApiError(401, 'Choose a sample account first.');
+  if (!roles.includes(state.user.role)) throw new ApiError(403, 'Switch to the appropriate sample account for this action.');
+  return state.user;
+}
+function page<T>(items: T[], query: URLSearchParams) {
+  const limit = Math.max(1, Math.min(100, Number(query.get('limit')) || 20));
+  const current = Math.max(1, Number(query.get('page')) || 1);
+  return { items: items.slice((current - 1) * limit, current * limit), meta: { page: current, limit, total: items.length, totalPages: Math.max(1, Math.ceil(items.length / limit)) } };
+}
+function notice(state: State, title: string, body: string) { state.notifications.unshift({ id: id(), userId: 'demo-patient', type: 'DEMO', title, body, relatedId: null, isRead: false, createdAt: now() }); state.notifications = state.notifications.slice(0, 50); }
+function money(value: unknown): number { const amount = Number(value); if (!Number.isInteger(amount) || amount < 0) throw new ApiError(400, 'Enter a nonnegative amount in cents.'); return amount; }
+const text = (value: unknown, fallback = '') => typeof value === 'string' ? value.slice(0, 500) : fallback;
+function slots(state: State, doctor: Doctor, service: MedicalService, date: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !doctor.isAccepting) return [];
+  const day = new Date(`${date}T12:00:00Z`);
+  if (!Number.isFinite(day.getTime())) return [];
+  const hours = doctor.workingHours?.find(hour => hour.dayOfWeek === day.getUTCDay());
+  if (!hours) return [];
+  const start = Date.parse(`${date}T${hours.startTime}:00Z`);
+  const end = Date.parse(`${date}T${hours.endTime}:00Z`);
+  const duration = service.durationMinutes * 60000;
+  if (!Number.isFinite(duration) || duration < 300000) return [];
+  const values: string[] = [];
+  for (let time = start; time + duration <= end; time += 1800000) {
+    if (time <= Date.now()) continue;
+    if (!state.bookings.some(booking => booking.doctorId === doctor.id && booking.status === 'CONFIRMED' && time < Date.parse(booking.endAt) && time + duration > Date.parse(booking.startAt))) values.push(new Date(time).toISOString());
+  }
+  return values;
+}
+export async function demoRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const state = load();
+  const url = new URL(path, 'https://browser-sandbox.invalid');
+  const route = url.pathname;
+  const parts = route.split('/').filter(Boolean);
+  const method = init.method ?? 'GET';
+  let body: Record<string, unknown> = {};
+  try { if (typeof init.body === 'string') body = JSON.parse(init.body); } catch { throw new ApiError(400, 'Invalid demo request.'); }
+  const result = (value: unknown) => value as T;
+  if (route === '/auth/login') {
+    const role = (['PATIENT', 'DOCTOR', 'ADMIN'] as const).find(value => text(body.email).toLowerCase() === `${value.toLowerCase()}@clinicbook.dev`);
+    if (!role) throw new ApiError(400, 'Use the sample Patient, Doctor, or Admin buttons. No real accounts are accepted.');
+    state.user = user(role); save(state); return result({ user: state.user });
+  }
+  if (route === '/auth/logout') { state.user = null; save(state); return result({}); }
+  if (route.startsWith('/auth/')) throw new ApiError(403, 'Account creation and password recovery are disabled in the public sandbox. Use a sample account.');
+  if (route === '/users/me') {
+    const current = requireRole(state, ['PATIENT', 'DOCTOR', 'ADMIN']);
+    if (method === 'PATCH') { current.fullName = text(body.fullName, current.fullName); current.phone = text(body.phone) || null; save(state); }
+    return result(current);
+  }
+  if (route === '/clinics') {
+    if (method === 'POST') { requireRole(state, ['ADMIN']); state.clinics.push({ id: id(), name: text(body.name, 'Sample clinic'), address: text(body.address), phone: null, email: null, ownerId: 'demo-admin', createdAt: now() }); save(state); return result(state.clinics.at(-1)); }
+    return result(page(state.clinics, url.searchParams));
+  }
+  if (parts[0] === 'clinics' && parts[2] === 'services') {
+    if (method === 'POST') { requireRole(state, ['ADMIN']); const durationMinutes = Number(body.durationMinutes); if (!Number.isInteger(durationMinutes) || durationMinutes < 5 || durationMinutes > 480) throw new ApiError(400, 'Use a duration between 5 and 480 minutes.'); const service = { id: id(), clinicId: parts[1], name: text(body.name, 'Sample service'), description: text(body.description), durationMinutes, priceCents: money(body.priceCents), isActive: true }; state.services.push(service); save(state); return result(service); }
+    return result(page(state.services.filter(service => service.clinicId === parts[1]), url.searchParams));
+  }
+  if (parts[0] === 'clinics' && parts[2] === 'doctors' && method === 'POST') {
+    requireRole(state, ['ADMIN']); const clinic = state.clinics.find(item => item.id === parts[1]); if (!clinic) throw new ApiError(404, 'Sample clinic not found.');
+    const doctor: Doctor = { id: id(), userId: id(), clinicId: clinic.id, specialty: text(body.specialty, 'General practice'), consultationFeeCents: money(body.consultationFeeCents), bio: text(body.bio), isAccepting: true, user: { ...user('DOCTOR'), id: id(), fullName: text(body.fullName, 'Sample doctor') }, clinic, workingHours: [] };
+    state.doctors.push(doctor); save(state); return result(doctor);
+  }
+  if (route === '/doctors') {
+    const specialty = url.searchParams.get('specialty')?.toLowerCase(); const clinic = url.searchParams.get('clinicId');
+    return result(page(state.doctors.filter(doctor => (!specialty || doctor.specialty.toLowerCase().includes(specialty)) && (!clinic || doctor.clinicId === clinic)), url.searchParams));
+  }
+  if (parts[0] === 'doctors') {
+    if (parts[1] === 'me') requireRole(state, ['DOCTOR']);
+    const doctor = state.doctors.find(item => parts[1] === 'me' ? item.id === 'sara-ahmed' : item.id === parts[1]);
+    if (!doctor) throw new ApiError(404, 'Sample doctor not found.');
+    if (parts[2] === 'availability') { const service = state.services.find(item => item.id === url.searchParams.get('serviceId') && item.clinicId === doctor.clinicId); return result({ slots: service ? slots(state, doctor, service, url.searchParams.get('date') ?? '') : [], isAccepting: doctor.isAccepting }); }
+    if (parts[2] === 'reviews') return result(page(state.reviews.filter(review => review.doctorId === doctor.id), url.searchParams));
+    if (parts[2] === 'working-hours') {
+      if (method === 'POST') { requireRole(state, ['DOCTOR', 'ADMIN']); const dayOfWeek = Number(body.dayOfWeek); const startTime = text(body.startTime); const endTime = text(body.endTime); if (!Number.isInteger(dayOfWeek) || dayOfWeek < 0 || dayOfWeek > 6 || !/^\d{2}:\d{2}$/.test(startTime) || !/^\d{2}:\d{2}$/.test(endTime) || startTime >= endTime) throw new ApiError(400, 'Choose valid working hours.'); doctor.workingHours = [...(doctor.workingHours ?? []).filter(hour => hour.dayOfWeek !== dayOfWeek), { id: id(), doctorId: doctor.id, dayOfWeek, startTime, endTime }]; save(state); }
+      return result(doctor.workingHours ?? []);
+    }
+    if (method === 'PATCH') { requireRole(state, ['DOCTOR']); doctor.bio = text(body.bio, doctor.bio ?? ''); doctor.specialty = text(body.specialty, doctor.specialty); if (typeof body.isAccepting === 'boolean') doctor.isAccepting = body.isAccepting; if (body.consultationFeeCents !== undefined) doctor.consultationFeeCents = money(body.consultationFeeCents); save(state); }
+    return result(doctor);
+  }
+  if (route === '/bookings/mine') {
+    const current = requireRole(state, ['PATIENT', 'DOCTOR', 'ADMIN']); const status = url.searchParams.get('status');
+    return result(page(state.bookings.filter(booking => (current.role !== 'PATIENT' || booking.patientId === current.id) && (!status || booking.status === status)), url.searchParams));
+  }
+  if (route === '/bookings' && method === 'POST') {
+    const patient = requireRole(state, ['PATIENT']); const doctor = state.doctors.find(item => item.id === body.doctorId); const service = state.services.find(item => item.id === body.serviceId && item.clinicId === doctor?.clinicId); const startAt = text(body.startAt);
+    if (!doctor || !service || !slots(state, doctor, service, startAt.slice(0, 10)).includes(startAt)) throw new ApiError(409, 'That sample slot is no longer available. Choose another one.');
+    const booking: Booking = { id: id(), patientId: patient.id, doctorId: doctor.id, clinicId: doctor.clinicId, serviceId: service.id, startAt, endAt: new Date(Date.parse(startAt) + service.durationMinutes * 60000).toISOString(), status: 'CONFIRMED', paymentStatus: 'UNPAID', notes: text(body.notes) || null, createdAt: now(), patient, doctor, clinic: doctor.clinic, service, payment: null };
+    state.bookings.unshift(booking); notice(state, 'Sample appointment booked', `${service.name} with ${doctor.user.fullName}.`); save(state); return result(booking);
+  }
+  if (parts[0] === 'bookings' && method === 'PATCH') {
+    const current = requireRole(state, ['PATIENT', 'DOCTOR', 'ADMIN']); const booking = state.bookings.find(item => item.id === parts[1]); if (!booking || (current.role === 'PATIENT' && booking.patientId !== current.id)) throw new ApiError(404, 'Sample booking not found.');
+    if (parts[2] === 'cancel') {
+      if (booking.status !== 'CONFIRMED') throw new ApiError(400, 'Only confirmed sample appointments can be cancelled.');
+      if (current.role === 'PATIENT' && Date.parse(booking.startAt) - Date.now() < 24 * 3600000) throw new ApiError(403, 'Sample cancellation follows the 24 hour policy. Try a date further ahead.');
+      booking.status = 'CANCELLED'; if (booking.payment?.status === 'PAID') { booking.payment.status = 'REFUNDED'; booking.paymentStatus = 'REFUNDED'; const payment = state.payments.find(item => item.id === booking.payment?.id); if (payment) payment.status = 'REFUNDED'; }
+    } else if (parts[2] === 'complete' || parts[2] === 'no-show') { requireRole(state, ['DOCTOR', 'ADMIN']); if (booking.status !== 'CONFIRMED') throw new ApiError(400, 'This sample appointment is no longer confirmed.'); booking.status = parts[2] === 'complete' ? 'COMPLETED' : 'NO_SHOW'; } else throw new ApiError(404, 'Demo action not available.');
+    notice(state, 'Sample appointment updated', booking.status); save(state); return result(booking);
+  }
+  if (parts[0] === 'payments') {
+    requireRole(state, ['PATIENT']);
+    if (parts[1] === 'bookings' && parts[3] === 'intent') { const booking = state.bookings.find(item => item.id === parts[2] && item.patientId === state.user?.id); if (!booking || booking.status !== 'CONFIRMED') throw new ApiError(404, 'Confirmed sample booking not found.'); if (booking.payment) return result(booking.payment); const payment: Payment = { id: id(), bookingId: booking.id, amountCents: booking.service?.priceCents ?? 0, currency: 'EGP', provider: 'BROWSER_DEMO', providerRef: `demo-${id()}`, status: 'PENDING', paidAt: null }; state.payments.push(payment); booking.payment = payment; save(state); return result(payment); }
+    if (parts[2] === 'simulate-success') { const payment = state.payments.find(item => item.id === parts[1]); const booking = state.bookings.find(item => item.id === payment?.bookingId && item.patientId === state.user?.id); if (!payment || !booking || booking.status !== 'CONFIRMED') throw new ApiError(404, 'Sample payment not found.'); payment.status = 'PAID'; payment.paidAt = now(); booking.payment = payment; booking.paymentStatus = 'PAID'; notice(state, 'Simulated payment received', 'No money was charged. This payment exists only in your browser.'); save(state); return result(payment); }
+  }
+  if (route === '/reviews' && method === 'POST') { const patient = requireRole(state, ['PATIENT']); const booking = state.bookings.find(item => item.id === body.bookingId && item.patientId === patient.id && item.status === 'COMPLETED'); const rating = Number(body.rating); if (!booking || state.reviews.some(item => item.bookingId === booking.id) || !Number.isInteger(rating) || rating < 1 || rating > 5) throw new ApiError(400, 'Review a completed sample appointment once, with a rating from 1 to 5.'); const review = { id: id(), bookingId: booking.id, doctorId: booking.doctorId, rating, comment: text(body.comment) || null, createdAt: now(), patient }; state.reviews.push(review); save(state); return result(review); }
+  if (route === '/notifications') { requireRole(state, ['PATIENT', 'DOCTOR', 'ADMIN']); return result(state.notifications); }
+  if (parts[0] === 'notifications' && parts[2] === 'read') { requireRole(state, ['PATIENT', 'DOCTOR', 'ADMIN']); const notification = state.notifications.find(item => item.id === parts[1]); if (notification) notification.isRead = true; save(state); return result(notification); }
+  if (route === '/admin/stats') { requireRole(state, ['ADMIN']); const paid = state.payments.filter(payment => payment.status === 'PAID'); return result({ users: 3, doctors: state.doctors.length, clinics: state.clinics.length, bookingsTotal: state.bookings.length, upcomingBookings: state.bookings.filter(booking => booking.status === 'CONFIRMED').length, bookingsByStatus: Object.fromEntries(['CONFIRMED', 'COMPLETED', 'CANCELLED', 'NO_SHOW'].map(status => [status, state.bookings.filter(booking => booking.status === status).length])), paidPaymentsCount: paid.length, revenueCents: paid.reduce((sum, payment) => sum + payment.amountCents, 0) }); }
+  throw new ApiError(404, 'This action is not included in the browser sandbox. See the source repository for the complete server implementation.');
+}

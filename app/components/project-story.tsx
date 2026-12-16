@@ -1,3 +1,4 @@
+import { ArchitectureDiagram } from "./architecture-diagram";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -16,9 +17,11 @@ import { DemoVideo } from "./demo-video";
 export function storyMetadata(slug: string, locale: Locale): Metadata {
   const story = caseStudies.find((item) => item.slug === slug);
   const project = projects.find((item) => item.id === slug);
-  if (!story || !project) return {};
+  if (!project) return {};
   const title = `${project.name} — ${locale === "ar" ? "تفاصيل المشروع | محمد سعيد" : "Project story | Muhammad Said"}`;
-  const description = inLanguage(story.intro, locale);
+  const description = story
+    ? inLanguage(story.intro, locale)
+    : localize(locale)(project.description);
   const path = projectPath(locale, slug);
   return {
     title,
@@ -36,13 +39,27 @@ export function storyMetadata(slug: string, locale: Locale): Metadata {
       description,
       url: path,
       locale: locale === "ar" ? "ar_EG" : "en_US",
-      images: ["/opengraph-image"],
+      images: [
+        {
+          url: `/social/projects/${slug}.png`,
+          width: 1200,
+          height: 630,
+          alt: `${project.name} — project by Muhammad Said`,
+        },
+      ],
     },
     twitter: {
       title,
       description,
       card: "summary_large_image",
-      images: ["/opengraph-image"],
+      images: [
+        {
+          url: `/social/projects/${slug}.png`,
+          width: 1200,
+          height: 630,
+          alt: `${project.name} — project by Muhammad Said`,
+        },
+      ],
     },
   };
 }
@@ -56,7 +73,7 @@ export function ProjectStory({
 }) {
   const story = caseStudies.find((item) => item.slug === slug);
   const project = projects.find((item) => item.id === slug);
-  if (!story || !project) notFound();
+  if (!project) notFound();
   const t = localize(locale);
   const read = (value: Parameters<typeof inLanguage>[0]) =>
     inLanguage(value, locale);
@@ -86,13 +103,26 @@ export function ProjectStory({
           </Link>
           <section className="story-hero">
             <span className="eyebrow">
-              {t("PROJECT STORIES")} / {project.index}
+              {t(story ? "PROJECT STORIES" : "PROJECT OVERVIEW")} /{" "}
+              {project.index}
             </span>
             <h1 className="heading-1" dir="auto">
               {project.name}
             </h1>
-            <p className="story-intro heading-4">{read(story.intro)}</p>
+            <p className="story-intro heading-4">
+              {story ? read(story.intro) : t(project.tagline)}
+            </p>
             <div className="story-actions">
+              {project.demoUrl && (
+                <a
+                  className="button"
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("Try browser demo")} <Icon name="globe" />
+                </a>
+              )}
               {project.liveUrl && (
                 <a
                   className="button"
@@ -115,11 +145,13 @@ export function ProjectStory({
               )}
               <span className="caption-2">
                 {t(
-                  !project.liveUrl
-                    ? "Source available · Local demo"
-                    : slug === "naqla"
-                      ? "Live beta"
-                      : "Live application",
+                  project.demoUrl
+                    ? "Browser demo · Local sample data"
+                    : !project.liveUrl
+                      ? "Source available · Local demo"
+                      : slug === "naqla"
+                        ? "Live beta"
+                        : "Live application",
                 )}
               </span>
             </div>
@@ -142,64 +174,78 @@ export function ProjectStory({
               loading="eager"
             />
           </figure>
-          <div className="story-flow" aria-label={t("Technical decisions")}>
-            {story.flow.map((step, i) => (
-              <div key={step.en}>
-                <span className="caption-2" aria-hidden="true">
-                  0{i + 1}
-                </span>
-                <span className="title-3">{read(step)}</span>
-              </div>
-            ))}
-          </div>
-          <section className="story-section">
-            <h2 className="heading-3">{t("The problem")}</h2>
-            <p className="body-3">{read(story.problem)}</p>
-          </section>
-          <section className="story-section">
-            <h2 className="heading-3">{t("My contribution")}</h2>
-            <p className="body-3">{read(story.contribution)}</p>
-          </section>
-          <section className="story-decisions">
-            <span className="eyebrow">{t("Technical decisions")}</span>
-            <div>
-              {story.decisions.map((decision, i) => (
-                <article key={decision.title.en}>
-                  <span className="caption-2">0{i + 1}</span>
-                  <h2 className="heading-5">{read(decision.title)}</h2>
-                  <p className="body-3">{read(decision.body)}</p>
-                </article>
+          {story && (
+            <div className="story-flow" aria-label={t("Technical decisions")}>
+              {story.flow.map((step, i) => (
+                <div key={step.en}>
+                  <span className="caption-2" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  <span className="title-3">{read(step)}</span>
+                </div>
               ))}
             </div>
-          </section>
-          <section className="story-section">
-            <h2 className="heading-3">{t("Challenges and tradeoffs")}</h2>
-            <p className="body-3">{read(story.tradeoff)}</p>
-          </section>
-          <section className="story-section">
-            <h2 className="heading-3">{t("What it delivers")}</h2>
-            <p className="body-3">{read(story.outcome)}</p>
-          </section>
-          {slug === "imessage" && (
-            <section className="story-demo">
-              <h2 className="heading-3">{t("Project walkthrough")}</h2>
-              <DemoVideo project="imessage" locale={locale} />
+          )}
+          <ArchitectureDiagram slug={slug} locale={locale} />
+          {story ? (
+            <>
+              <section className="story-section">
+                <h2 className="heading-3">{t("The problem")}</h2>
+                <p className="body-3">{read(story.problem)}</p>
+              </section>
+              <section className="story-section">
+                <h2 className="heading-3">{t("My contribution")}</h2>
+                <p className="body-3">{read(story.contribution)}</p>
+              </section>
+              <section className="story-decisions">
+                <span className="eyebrow">{t("Technical decisions")}</span>
+                <div>
+                  {story.decisions.map((decision, i) => (
+                    <article key={decision.title.en}>
+                      <span className="caption-2">0{i + 1}</span>
+                      <h2 className="heading-5">{read(decision.title)}</h2>
+                      <p className="body-3">{read(decision.body)}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+              <section className="story-section">
+                <h2 className="heading-3">{t("Challenges and tradeoffs")}</h2>
+                <p className="body-3">{read(story.tradeoff)}</p>
+              </section>
+              <section className="story-section">
+                <h2 className="heading-3">{t("What it delivers")}</h2>
+                <p className="body-3">{read(story.outcome)}</p>
+              </section>
+            </>
+          ) : (
+            <section className="story-section">
+              <h2 className="heading-3">{t("Project overview")}</h2>
+              <p className="body-3">{t(project.description)}</p>
             </section>
           )}
-          <section className="story-sources">
-            <h2 className="heading-5">{t("Sources and further reading")}</h2>
-            {story.sources.map((source) => (
-              <a
-                key={source.url}
-                className="text-link"
-                href={source.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {source.label} <Icon name="code" />
-              </a>
-            ))}
-          </section>
+          {(slug === "imessage" || slug === "clinicbook") && (
+            <section className="story-demo">
+              <h2 className="heading-3">{t("Project walkthrough")}</h2>
+              <DemoVideo project={slug} locale={locale} />
+            </section>
+          )}
+          {story && (
+            <section className="story-sources">
+              <h2 className="heading-5">{t("Sources and further reading")}</h2>
+              {story.sources.map((source) => (
+                <a
+                  key={source.url}
+                  className="text-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {source.label} <Icon name="code" />
+                </a>
+              ))}
+            </section>
+          )}
           <nav className="story-next" aria-label={t("More project stories")}>
             <span className="eyebrow">{t("More project stories")}</span>
             {caseStudies

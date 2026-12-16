@@ -1,0 +1,16 @@
+{
+  "imessage": {
+    "repository": "https://github.com/muhammadsaid16/Imessage.git",
+    "commit": "16a7b85e75de57cbbea4ce012ef3ad8f5faabadf",
+    "url": "https://imessage-muhammadsaid-demo.vercel.app/",
+    "project": "imessage-muhammadsaid-demo",
+    "deploymentId": "dpl_DtHyks7vnrdLeAhKxfjMuw8eDFPK"
+  },
+  "clinicbook": {
+    "repository": "https://github.com/muhammadsaid16/ClinicBook.git",
+    "commit": "10775e9c820723f65567225b2da37689541e7d89",
+    "url": "https://clinicbook-muhammadsaid-demo.vercel.app/",
+    "project": "clinicbook-muhammadsaid-demo",
+    "deploymentId": "dpl_F1dYSxNWWef5CPUDrH9dB2gKjbYV"
+  }
+}

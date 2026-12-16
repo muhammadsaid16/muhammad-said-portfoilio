@@ -4,6 +4,48 @@ export const projectPath = (locale: Locale, slug: string) =>
   `${locale === "ar" ? "/ar" : ""}/projects/${slug}`;
 
 const arabic: Record<string, string> = {
+  "Explore {name} browser demo": "استكشف ديمو {name}",
+  "PROJECT OVERVIEW": "نظرة على المشروع",
+  "Project overview": "نظرة على المشروع",
+  "All projects": "كل المشاريع",
+  "Full stack": "Full Stack",
+  "Local first": "بيانات محلية",
+  "Creative tools": "أدوات إبداعية",
+  "Filter projects by type": "فلترة المشاريع حسب النوع",
+  Technology: "التقنية",
+  "All technologies": "كل التقنيات",
+  "{count} of {total} projects": "{count} من {total} مشاريع",
+  "Reset filters": "امسح الفلاتر",
+  "No projects match this combination.": "مفيش مشروع مطابق للاختيارات دي.",
+  "Try another technology or clear the filters to explore all projects.":
+    "جرّب تقنية تانية أو امسح الفلاتر عشان تشوف كل المشاريع.",
+  "Show all projects": "اعرض كل المشاريع",
+  "WHAT I CAN HELP WITH": "أقدر أساعدك في إيه؟",
+  "From a useful idea to a working product.": "من فكرة مفيدة لمنتج شغّال.",
+  "Discuss your project": "نتكلم عن مشروعك",
+  "Interfaces that feel considered.": "واجهات بتفاصيل مدروسة.",
+  "Responsive React and Next.js interfaces, accessible components, and clear interaction states.":
+    "واجهات React وNext.js مناسبة لكل الشاشات، بمكونات سهلة الاستخدام وحالات تفاعل واضحة.",
+  "See the messaging workspace": "شوف واجهة المحادثات",
+  "Applications beyond the screen.": "تطبيقات متكاملة ورا الشاشة.",
+  "Full stack workflows connecting the interface to APIs, relational data, and real time updates.":
+    "مسارات Full Stack بتربط الواجهة بخدمات API والبيانات العلائقية والتحديثات الفورية.",
+  "Explore the system decisions": "استكشف قرارات بناء النظام",
+  "Useful, even without a connection.": "مفيد حتى من غير اتصال.",
+  "Local data, offline workflows, and browser based tools that keep personal information on the device.":
+    "بيانات محلية ومسارات بتشتغل دون اتصال وأدوات داخل المتصفح بتخلي المعلومات الشخصية على الجهاز.",
+  "Explore local processing": "استكشف المعالجة المحلية",
+  "BEHIND THE INTERFACE": "ورا الواجهة",
+  "How the pieces connect.": "أجزاء النظام بتتصل إزاي؟",
+  "Try browser demo": "جرّب الديمو",
+  "BROWSER DEMO AVAILABLE": "ديمو تفاعلي متاح",
+  "Browser demo · Local sample data":
+    "ديمو داخل المتصفح · بيانات تجريبية محلية",
+  "Sharing image": "صورة المشاركة",
+  "Open {name} sharing image": "افتح صورة مشاركة {name}",
+  "Published projects link to their live sites. Imessage and ClinicBook also have public browser sandboxes with sample data. These previews keep data on the visitor’s device; they do not demonstrate the complete backend or real payments.":
+    "المشاريع المنشورة ليها روابط مباشرة. Imessage وClinicBook ليهم ديموهات داخل المتصفح ببيانات تجريبية. البيانات بتفضل على جهاز الزائر، والديموهات لا تعرض الخادم الكامل أو مدفوعات حقيقية.",
+
   "Send a request to explore the response.":
     "ابعت طلب تجريبي عشان تشوف الاستجابة.",
   "Local-first team messaging with reliable delivery":

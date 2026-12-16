@@ -18,7 +18,7 @@ export const faqs = [
   ],
   [
     "Are the projects still being developed?",
-    "Yes. My projects continue to evolve. Published projects link to their live sites, with source code where a public repository is available. Imessage and ClinicBook link to GitHub; ClinicBook is not deployed yet.",
+    "Published projects link to their live sites. Imessage and ClinicBook also have public browser sandboxes with sample data. These previews keep data on the visitor’s device; they do not demonstrate the complete backend or real payments.",
   ],
   [
     "What was the NASA Space Apps experience?",

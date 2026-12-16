@@ -18,7 +18,8 @@
     "repoUrl": "https://github.com/muhammadsaid16/Imessage",
     "screenshot": "/projects/imessage.webp",
     "imageAlt": "Imessage local demo showing a team workspace, channels, conversation history, and message composer.",
-    "status": "source-available"
+    "status": "source-available",
+    "demoUrl": "https://imessage-muhammadsaid-demo.vercel.app/"
   },
   {
     "id": "quran-cognitive-os",
@@ -26,14 +27,7 @@
     "name": "Quran Cognitive OS",
     "tagline": "باب الإتقان — local-first Quran memorization & retention",
     "description": "A privacy-first, offline-capable platform for Quran memorizers. Recitation is measured by on-device speech recognition (sherpa-onnx), reviews are scheduled with FSRS, and audio never leaves the device.",
-    "stack": [
-      "Next.js",
-      "TypeScript",
-      "sherpa-onnx",
-      "FSRS",
-      "Dexie",
-      "PWA"
-    ],
+    "stack": ["Next.js", "TypeScript", "sherpa-onnx", "FSRS", "Dexie", "PWA"],
     "liveUrl": "https://quran-project.newmosaeed.workers.dev/",
     "screenshot": "/projects/quran.webp",
     "status": "active-development",
@@ -78,7 +72,8 @@
     "repoUrl": "https://github.com/muhammadsaid16/ClinicBook",
     "screenshot": "/projects/clinicbook.svg",
     "imageAlt": "ClinicBook project overview: clinic appointment booking with patient, doctor, and admin workflows.",
-    "status": "not-deployed"
+    "status": "not-deployed",
+    "demoUrl": "https://clinicbook-muhammadsaid-demo.vercel.app/"
   },
   {
     "id": "ruvren",
@@ -123,13 +118,7 @@
     "name": "Qestak",
     "tagline": "Installment & payment management",
     "description": "قسطك — a bilingual (Arabic-first) platform that helps merchants manage installments: tracking, collection priorities, risk analysis, and contracts. Built offline-first.",
-    "stack": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Dexie",
-      "Tailwind CSS"
-    ],
+    "stack": ["Next.js", "React", "TypeScript", "Dexie", "Tailwind CSS"],
     "liveUrl": "https://qestak.vercel.app/",
     "repoUrl": "https://github.com/muhammadsaid16/Qestak",
     "screenshot": "/projects/qestak.webp",
@@ -141,14 +130,7 @@
     "name": "Sanad",
     "tagline": "سند — internet issue evidence & complaint tracking",
     "description": "A local-first tool for documenting internet issues in Egypt. Records connection measurements, saves dated photo evidence, tracks provider complaint numbers, and prepares printable reports, with records stored on the device.",
-    "stack": [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Dexie",
-      "Tailwind CSS",
-      "PWA"
-    ],
+    "stack": ["React", "TypeScript", "Vite", "Dexie", "Tailwind CSS", "PWA"],
     "liveUrl": "https://sanad-two-kappa.vercel.app/",
     "repoUrl": "https://github.com/muhammadsaid16/Sanad",
     "screenshot": "/projects/sanad.webp",
@@ -180,10 +162,7 @@
     "name": "Ledger",
     "tagline": "Offline-first life console — routines, money & goals",
     "description": "An offline-first life console: routines, money and goals, with a coach that reads the record. Built as a fast React + Vite app that keeps working without a network.",
-    "stack": [
-      "React",
-      "Vite"
-    ],
+    "stack": ["React", "Vite"],
     "liveUrl": "https://ledger-v7.vercel.app/",
     "screenshot": "/projects/ledger.webp",
     "status": "active-development"
