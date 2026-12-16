@@ -38,7 +38,7 @@ See [Vercel's system environment variables](https://vercel.com/docs/environment-
 ## Content and behavior
 
 - `app/components/portfolio.tsx`: page sections, project cards, and contact links.
-- `app/lib/projects.json`: nine projects, images, technology stacks, and live/source links. The original six came from the owner's Hyro portfolio; Imessage, ClinicBook, and Sanad use their GitHub repository details.
+- `app/lib/projects.json`: ten projects, images, technology stacks, and live/source links. The original six came from the owner's Hyro portfolio; Imessage, Naqla, ClinicBook, and Sanad use their GitHub repository details.
 - `app/lib/certificates.json`: twelve credentials, source documents, and IBM and Claude Academy verification links.
 - `app/lib/stack.json`: grouped tools and their roles.
 - `app/lib/content.ts`: content exports and FAQs.
@@ -58,4 +58,6 @@ ClinicBook is marked **Not deployed** and links directly to its [source code](ht
 
 Imessage is marked **Source available** and links to its [repository](https://github.com/muhammadsaid16/Imessage). Its screenshot captures the actual, explicitly labeled local demo with sample conversations; it does not imply a public deployment or a live backend connection.
 
-The project array controls display order. The current editorial order is Imessage, Quran Cognitive OS, ClinicBook, Ruvren, Kinetix Studio, Qestak, Sanad, atelier.os, and Ledger. It prioritizes documented technical depth, feature breadth, and demonstrated product completeness rather than assigning objective quality scores. The `index` values follow that order.
+Naqla links to its [live beta](https://naqla-beta.vercel.app/) and [repository](https://github.com/muhammadsaid16/naqla). Its WebP artwork comes from the deployed app’s official social image, rather than an application screenshot. It is placed third for its browser engine integration, move analysis, and adaptive training in a working deployed product.
+
+The project array controls display order. The current editorial order is Imessage, Quran Cognitive OS, Naqla, ClinicBook, Ruvren, Kinetix Studio, Qestak, Sanad, atelier.os, and Ledger. It prioritizes documented technical depth, feature breadth, and demonstrated product completeness rather than assigning objective quality scores. The `index` values follow that order.

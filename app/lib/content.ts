@@ -26,7 +26,7 @@ export const faqs = [
   ],
   [
     "What kind of projects do you build?",
-    "My projects include Imessage for team messaging, Quran Cognitive OS for memorization, ClinicBook for clinic appointments, Ruvren for studying, Kinetix Studio for SVG animation, Qestak for installments, Sanad for internet issue evidence, atelier.os for bookings, and Ledger for routines and finances.",
+    "My projects include Imessage for team messaging, Quran Cognitive OS for memorization, Naqla for chess coaching, ClinicBook for clinic appointments, Ruvren for studying, Kinetix Studio for SVG animation, Qestak for installments, Sanad for internet issue evidence, atelier.os for bookings, and Ledger for routines and finances.",
   ],
   [
     "How can we start a conversation?",

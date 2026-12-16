@@ -40,8 +40,28 @@
     "repoUrl": "https://github.com/muhammadsaid16/Quran-project"
   },
   {
-    "id": "clinicbook",
+    "id": "naqla",
     "index": "03",
+    "name": "Naqla",
+    "tagline": "نقلة — Arabic chess coaching with Stockfish",
+    "description": "A browser chess coach powered by Stockfish 19 through WebAssembly and a Web Worker. Combines move analysis, Arabic tactical explanations, adaptive practice, and spaced review, with progress saved on the device and games exportable as PGN.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Stockfish",
+      "WebAssembly",
+      "chess.js"
+    ],
+    "liveUrl": "https://naqla-beta.vercel.app/",
+    "repoUrl": "https://github.com/muhammadsaid16/naqla",
+    "screenshot": "/projects/naqla.webp",
+    "imageAlt": "Naqla official project artwork featuring a chessboard and Arabic messaging about chess coaching and Stockfish analysis.",
+    "status": "active-development"
+  },
+  {
+    "id": "clinicbook",
+    "index": "04",
     "name": "ClinicBook",
     "tagline": "Clinic appointments, from booking to follow-up",
     "description": "A full stack clinic booking platform with patient, doctor, and admin dashboards. Combines schedule-based availability, booking conflict protection, real-time notifications, and a demo payment flow with signed webhooks.",
@@ -62,7 +82,7 @@
   },
   {
     "id": "ruvren",
-    "index": "04",
+    "index": "05",
     "name": "Ruvren",
     "tagline": "Knowledge OS — spaced repetition & study hub",
     "description": "A knowledge OS built around subjects, decks and focus sessions. Runs fully offline on-device with IndexedDB, works as an installable PWA, and syncs nothing to a server.",
@@ -81,7 +101,7 @@
   },
   {
     "id": "kinetix-studio",
-    "index": "05",
+    "index": "06",
     "name": "Kinetix Studio",
     "tagline": "SVG logo motion studio — 20 templates & browser video export",
     "description": "A client-side SVG logo motion studio with 20 procedural templates, geometry analysis, and bilingual EN/AR support. Customize colors, timing and framing, then export video or transparent frames locally in your browser.",
@@ -99,7 +119,7 @@
   },
   {
     "id": "qestak",
-    "index": "06",
+    "index": "07",
     "name": "Qestak",
     "tagline": "Installment & payment management",
     "description": "قسطك — a bilingual (Arabic-first) platform that helps merchants manage installments: tracking, collection priorities, risk analysis, and contracts. Built offline-first.",
@@ -117,7 +137,7 @@
   },
   {
     "id": "sanad",
-    "index": "07",
+    "index": "08",
     "name": "Sanad",
     "tagline": "سند — internet issue evidence & complaint tracking",
     "description": "A local-first tool for documenting internet issues in Egypt. Records connection measurements, saves dated photo evidence, tracks provider complaint numbers, and prepares printable reports, with records stored on the device.",
@@ -137,7 +157,7 @@
   },
   {
     "id": "atelier-os",
-    "index": "08",
+    "index": "09",
     "name": "atelier.os",
     "tagline": "Local-first booking & client management workspace",
     "description": "A local-first booking and client management workspace with presets for clinics, gyms, freelancers, and salons. Keeps schedules, client details, and daily operations on-device in your browser with no account or cloud sync required.",
@@ -156,7 +176,7 @@
   },
   {
     "id": "ledger",
-    "index": "09",
+    "index": "10",
     "name": "Ledger",
     "tagline": "Offline-first life console — routines, money & goals",
     "description": "An offline-first life console: routines, money and goals, with a coach that reads the record. Built as a fast React + Vite app that keeps working without a network.",
